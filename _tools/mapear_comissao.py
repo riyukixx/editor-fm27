@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mapear_estadio import Jogo, perguntar  # noqa: E402
+from mapear_estadio import EXISTE, Jogo, perguntar  # noqa: E402
 
 # Nome no jogo (mais "Attribute") -> lugar a partir do UID, 1 byte de 1 a 100; o jogo mostra (valor + 2) / 5.
 CEM = {"GoalkeepingCoaching": -225, "JudgingPlayerAbility": -224, "JudgingPlayerPotential": -223, "PeopleManagement": -222,
@@ -67,7 +67,7 @@ def main():
             if len(b) < TAMANHO:
                 continue
             uid = struct.unpack_from("<I", b, ANTES)[0]
-            if not uid or struct.unpack_from("<i", b, ANTES - 4)[0] < 0:  # memoria ja solta, que nao e mais uma pessoa
+            if not uid or struct.unpack_from("<i", b, ANTES - 4)[0] not in EXISTE:  # memoria ja solta, que nao e mais uma pessoa
                 continue
             (repetidos.add(uid) if uid in gente else gente.__setitem__(uid, b))
         indice = lambda uid: struct.unpack_from("<i", gente[uid], ANTES - 4)[0]

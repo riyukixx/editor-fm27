@@ -52,7 +52,13 @@ namespace EditorInGame
 
         public object Todas()
         {
-            lock (trava) return Paineis.D("legit", true.Equals(Valor("legit")), "buscas", Valor("buscas") as ArrayList ?? new ArrayList(), "modelos", Valor("modelos") as ArrayList ?? new ArrayList());
+            lock (trava) return Paineis.D("legit", true.Equals(Valor("legit")), "idioma", Idioma(Valor("idioma") as string), "buscas", Valor("buscas") as ArrayList ?? new ArrayList(), "modelos", Valor("modelos") as ArrayList ?? new ArrayList());
+        }
+
+        /// Quem nunca escolheu fica com o idioma do Windows: portugues ou, em qualquer outro, ingles.
+        public static string Idioma(string escolhido)
+        {
+            return escolhido == "pt" || escolhido == "en" ? escolhido : CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "pt" ? "pt" : "en";
         }
 
         /// q: so o que mudou.
@@ -63,6 +69,7 @@ namespace EditorInGame
                 Dictionary<string, object> tudo = Arquivos.Ler<Dictionary<string, object>>(arquivo);
                 object v;
                 if (q.TryGetValue("legit", out v) && v is bool) tudo["legit"] = v;
+                if (q.TryGetValue("idioma", out v)) tudo["idioma"] = Idioma(v as string);
                 var buscas = q.TryGetValue("buscas", out v) ? v as ArrayList : null;
                 if (buscas != null)
                 {

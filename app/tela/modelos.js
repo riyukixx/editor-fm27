@@ -71,7 +71,7 @@ function janelaDoAjuste(comModelo, titulo, v) {
     const diz = aviso(''), nivel = comModelo ? escolha('Nível', TAMANHOS.map((n, i) => [i, n[0] + ', principais em ' + n[1]]), u.nivel, x => { u.nivel = Number(x); }) : null, dosMeus = el('div', { class: 'chips' });
     const contar = () => {
       const m = comModelo && meu();
-      diz.textContent = (m ? 'Leva até: ' + Object.entries(m.alvos).map(([c, n]) => nomeDoCampo(c) + ' ' + n).join(', ') + '. ' : comModelo ? 'Sobe: ' + [...MODELOS[u.modelo][1], ...MODELOS[u.modelo][2]].join(', ') + '. ' : '') + EXPLICA[u.teto];
+      diz.textContent = tr((m ? 'Leva até: ' + Object.entries(m.alvos).map(([c, n]) => nomeDoCampo(c) + ' ' + n).join(', ') + '. ' : comModelo ? 'Sobe: ' + [...MODELOS[u.modelo][1], ...MODELOS[u.modelo][2]].join(', ') + '. ' : '') + EXPLICA[u.teto]);
       if (!comModelo) return;
       nivel.hidden = !!m;
       encher(dosMeus, [chip('Criar um modelo...', () => fechar(() => editarModelo(null, v)), { class: 'chip menor' }), m ? [chip('Editar este', () => fechar(() => editarModelo(m, v)), { class: 'chip menor' }), chip('Apagar este', () => fechar(() => apagarModelo(m)), { class: 'chip menor' })] : null]);
@@ -128,7 +128,7 @@ async function editarModelo(m, v, copiar) {
     const salvar = () => {
       nome = nome.trim();
       const outro = prefs.modelos.find(x => x !== m && limpo(x.nome) === limpo(nome));
-      erro.textContent = !nome ? 'Dê um nome ao modelo.' : outro ? 'Já existe um modelo com esse nome.' : !Object.keys(alvos).length ? 'Escolha pelo menos um atributo.' : '';
+      erro.textContent = tr(!nome ? 'Dê um nome ao modelo.' : outro ? 'Já existe um modelo com esse nome.' : !Object.keys(alvos).length ? 'Escolha pelo menos um atributo.' : '');
       if (!erro.textContent) fechar(true);
     };
     return [el('h2', {}, m ? 'Editar o modelo' : 'Criar um modelo'), campo, el('div', { class: 'dado' }, el('span', {}, 'Para'), para), el('div', { class: 'dado' }, el('span', {}, 'Começar de'), base), lista,

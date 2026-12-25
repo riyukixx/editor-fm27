@@ -6,15 +6,15 @@ let lendo = false, ligado = false, problema = '', versoes = {}, desenhado = '';
 /** O menu e o quadro de ligacao, sem mexer no meio da tela. redesenhar: refaz tambem a tela de quem ainda nao leu o jogo. */
 function marcar(redesenhar) {
   const sujo = { jogadores: porGravar('jogador').length, clube: porGravar('clube').length + porGravar('comissao').length, treino: porAplicar() };
-  const passou = dados && F && F.infos && F.infos.hoje && F.infos.hoje !== dados.hoje, estado = JSON.stringify([tela, !!dados, sujo, lendo, ligado, problema, passou, dados && dados.hora, legit(), refazendo()]), igual = estado === desenhado;
+  const passou = dados && F && F.infos && F.infos.hoje && F.infos.hoje !== dados.hoje, estado = JSON.stringify([tela, !!dados, sujo, lendo, ligado, problema, passou, dados && dados.hora, legit(), ingles, refazendo()]), igual = estado === desenhado;
   if (!igual) {
     desenhado = estado;
     const foco = document.activeElement && document.activeElement.dataset.f;
     encher($('menu'), MENU.map(([t, nome]) => el('button', { 'aria-pressed': tela === t, 'data-f': 'menu' + t, disabled: !dados && t !== 'conexao' && t !== 'inicio', clique: () => ir(t) }, icone(t), nome, sujo[t] ? PONTO() : null)));
-    encher($('modo'), botaoLegit());
-    if (foco && (foco.startsWith('menu') || foco === 'legit')) { const b = document.querySelector('[data-f="' + foco + '"]'); if (b) b.focus(); }
+    encher($('modo'), [botaoLegit(), botaoIdioma()]);
+    if (foco && (foco.startsWith('menu') || foco === 'legit' || foco.startsWith('idioma'))) { const b = document.querySelector('[data-f="' + foco + '"]'); if (b) b.focus(); }
     $('atualizar').disabled = lendo || refazendo();
-    $('atualizar').textContent = lendo ? 'Lendo o jogo...' : 'Atualizar números';
+    $('atualizar').textContent = tr(lendo ? 'Lendo o jogo...' : 'Atualizar números');
     encher($('estado'), [el('b', { class: ligado ? 'alto' : 'ruim' }, refazendo() ? 'Refazendo os mapas' : ligado ? 'Ligado ao FM' : 'Sem ligação'), dados ? passou ? 'O dia mudou no jogo. Atualize os números.' : dados.dia + ', lido às ' + dados.hora : 'Clique para ver']);
   }
   if (!dados && (!igual || redesenhar === true)) semDados();

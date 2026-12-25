@@ -8,7 +8,8 @@ using System.Threading;
 using System.Windows.Forms;
 
 [assembly: System.Reflection.AssemblyTitle("Editor FM27")]
-[assembly: System.Reflection.AssemblyVersion("0.9.3.0")]
+[assembly: System.Reflection.AssemblyProduct("Editor FM27")]
+[assembly: System.Reflection.AssemblyVersion("0.9.4.0")]
 
 namespace EditorInGame
 {
@@ -34,7 +35,7 @@ namespace EditorInGame
                     abrir.Reset();
                 }
                 try { Rodar(abrir); }
-                catch (Exception e) { MessageBox.Show("O app não conseguiu abrir: " + e.Message, "Editor FM27"); }
+                catch (Exception e) { MessageBox.Show((Preferencias.Idioma(null) == "pt" ? "O app não conseguiu abrir: " : "The app couldn't open: ") + e.Message, "Editor FM27"); }
             }
         }
 

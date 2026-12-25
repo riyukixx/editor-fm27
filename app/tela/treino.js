@@ -109,7 +109,7 @@ function umAUm(r) {
 /** Quantos pontos uma sessao soma na conta da sugestao. E so para dividir as sessoes entre as areas; quem preve de verdade e o jogo. */
 const POR_SESSAO = 6, VEZES_NA_SEMANA = 2;
 const tipoDaCor = t => t >= 400 ? 'fora' : t >= 300 ? 'fisico' : t >= 200 ? 'evolui' : t >= 100 ? 'jogo' : 'tatico';
-const diaDaSemana = d => new Date(d + 'T00:00:00Z'), diaEMes = d => d.toLocaleDateString('pt-BR', { timeZone: 'UTC', day: 'numeric', month: 'long' });
+const diaDaSemana = d => new Date(d + 'T00:00:00Z'), diaEMes = d => d.toLocaleDateString(ingles ? 'en-GB' : 'pt-BR', { timeZone: 'UTC', day: 'numeric', month: 'long' });
 const chaveDaSessao = (d, x) => 'sessao|' + d.dia + '|' + x.i;
 
 /** Troca as sessoes taticas das semanas pelas das areas mais fracas. A quantidade e os dias ficam como estao, e a carga tambem. */
@@ -164,7 +164,7 @@ function asSemanas(r) {
       const n = t.novos.get(chaveDaSessao(d, x)), nome = n ? w.opcoes.find(o => o.v === n.depois).n : x.n, cor = tipoDaCor(+(n ? n.depois : x.t));
       return el('button', { class: 'ses ' + cor + (n ? ' troca' : ''), disabled: !x.e || !w.meu || !!m || t.ocupado, 'data-f': chaveDaSessao(d, x), title: nome, clique: () => escolherSessao(w, d, x) }, nome);
     };
-    return el('section', { class: 'semana' }, el('div', { class: 'filtros' }, el('h2', {}, diaEMes(a) + ' a ' + diaEMes(b) + (hoje ? ' (esta semana)' : '')), plano, suave('Intensidade média ' + numero(w.intensidade) + '%'), w.meu ? null : suave('com a comissão')),
+    return el('section', { class: 'semana' }, el('div', { class: 'filtros' }, el('h2', {}, diaEMes(a) + (ingles ? ' to ' : ' a ') + diaEMes(b) + (hoje ? ' (esta semana)' : '')), plano, suave('Intensidade média ' + numero(w.intensidade) + '%'), w.meu ? null : suave('com a comissão')),
       el('div', { class: 'dias' + (m ? ' some' : '') }, w.dias.map(d => el('div', { class: d.hoje ? 'hoje' : d.passou ? 'passou' : '' }, el('b', {}, d.sigla + ' ' + diaDaSemana(d.dia).getUTCDate()), d.sessoes.map(x => caixa(d, x))))),
       m ? aviso('As sessões deste plano aparecem depois de aplicar.') : null, efeitos.length ? el('p', { class: 'nota' }, 'O que o plano faz (verde ajuda, vermelho atrapalha): ', efeitos.map(([n, v], i) => [i ? ', ' : '', n + ' ', el('b', { class: v > 0 ? 'alto' : 'ruim' }, (v > 0 ? '+' : '') + v)])) : null, !m && previsto ? el('p', { class: 'nota' }, 'Previsão do FM para o entendimento da tática: ' + previsto + '.') : null);
   };

@@ -20,6 +20,7 @@ async function pedir(caminho, envio) {
   if (!r.ok) throw new Error('Não achei isso no jogo. Clique em Atualizar números e tente de novo.');
   const j = await r.json();
   if (j.erro) throw new Error(j.erro);
+  guardarNomes(j);
   return j;
 }
 
@@ -27,6 +28,7 @@ async function pedir(caminho, envio) {
 
 const SVG = 'http://www.w3.org/2000/svg', DO_SVG = new Set(['svg', 'path', 'circle', 'rect', 'text', 'title']);
 
+const DITOS = ['title', 'placeholder', 'aria-label', 'alt'];
 // Todo texto entra por textContent: nome de jogador nunca vira HTML.
 function el(tag, props, ...filhos) {
   const e = DO_SVG.has(tag) ? document.createElementNS(SVG, tag) : document.createElement(tag);
@@ -35,13 +37,13 @@ function el(tag, props, ...filhos) {
     else if (k === 'duplo') e.addEventListener('dblclick', v);
     else if (k === 'muda') e.addEventListener('change', v);
     else if (k === 'estilo') Object.assign(e.style, v);
-    else if (v !== null && v !== undefined && (v !== false || k.startsWith('aria-'))) e.setAttribute(k, v === true && !k.startsWith('aria-') ? '' : v);
+    else if (v !== null && v !== undefined && (v !== false || k.startsWith('aria-'))) e.setAttribute(k, v === true && !k.startsWith('aria-') ? '' : DITOS.includes(k) ? tr(v) : v);
   }
-  e.append(...filhos.flat(Infinity).filter(f => f !== null && f !== undefined && f !== false));
+  e.append(...filhos.flat(Infinity).filter(f => f !== null && f !== undefined && f !== false).map(tr));
   return e;
 }
 
-const encher = (e, nos) => e.replaceChildren(...[nos].flat(Infinity).filter(n => n !== null && n !== undefined && n !== false));
+const encher = (e, nos) => e.replaceChildren(...[nos].flat(Infinity).filter(n => n !== null && n !== undefined && n !== false).map(tr));
 const secao = (titulo, ...filhos) => el('section', {}, el('h2', {}, titulo), ...filhos);
 const suave = (...t) => el('span', { class: 'suave' }, ...t);
 const aviso = (texto, classe = '') => el('p', { class: 'nota ' + classe, role: 'status' }, texto);
@@ -86,7 +88,8 @@ function espera(texto, promessa, pronto) {
 const fotos = new Map();
 /** A foto dele em um quadrado; enquanto nao chega, ou se ele nao tem, as iniciais. Nas listas vem a reduzida. */
 function rosto(l, classe = '') {
-  const e = el('i', { class: 'rosto ' + classe, 'aria-hidden': true }, l.nome.split(' ').map(x => x[0]).slice(0, 2).join('').toUpperCase());
+  const e = el('i', { class: 'rosto ' + classe, 'aria-hidden': true });
+  e.textContent = l.nome.split(' ').map(x => x[0]).slice(0, 2).join('').toUpperCase(); // sem tr: as iniciais MC nao sao a posicao
   const qual = l.uid + (classe ? '' : '&pequena=1');
   if (!fotos.has(qual)) fotos.set(qual, pedir('/api/foto?uid=' + qual).then(r => r.foto, () => null));
   fotos.get(qual).then(f => { if (f) encher(e, el('img', { src: f, alt: '', decoding: 'sync' })); });

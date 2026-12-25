@@ -126,7 +126,7 @@ function posicoesDoTime(eu, medias) {
         pos.flatMap(x => cada[x.vagas].map(d => el('circle', { class: x.cor, cx: LUGAR[x.z][0], cy: LUGAR[x.z][1] + d, r: 5.5 })))),
       el('div', {}, fortes.map((x, i) => linhaDoInicio(marca(i), x.nome, quantas(x), el('b', { class: 'selinho bom' }, textoDaForca(x.m)), () => abrirPessoa(x.dele[0])))))),
     el('section', { class: 'faltam' }, tituloDoInicio('alvo', 'O que falta'), faltam.map((x, i) => linhaDoInicio(marca(i), x.nome, quantas(x) + (x.m === null ? '' : legit() ? ', encaixe ' + numero(x.m, 1) : ', CA ' + numero(x.m)),
-      el('b', { class: 'selinho ' + (x.sobra <= 0 ? 'ruim' : x.sobra === 1 ? 'meio' : '') }, x.sobra <= 0 ? 'Alta' : x.sobra === 1 ? 'Média' : 'Baixa'), () => buscarPosicao([x.z]))), aviso('Contando com a formação ' + (FORMACOES[nome] ? nome : '4-2-3-1') + '. Clique para buscar reforços.'))
+      el('b', { class: 'selinho ' + (x.sobra <= 0 ? 'ruim' : x.sobra === 1 ? 'meio' : '') }, x.sobra <= 0 ? 'Alta' : x.sobra === 1 ? ingles ? 'Medium' : 'Média' : 'Baixa'), () => buscarPosicao([x.z]))), aviso('Contando com a formação ' + (FORMACOES[nome] ? nome : '4-2-3-1') + '. Clique para buscar reforços.'))
   ];
 }
 

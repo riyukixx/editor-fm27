@@ -20,7 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mapear_contrato import BONUS, LISTA, inteiro, pedir  # noqa: E402
-from mapear_estadio import Jogo  # noqa: E402
+from mapear_estadio import EXISTE, Jogo  # noqa: E402
 
 SEXO, BIT_MULHER = 13, 4            # a partir do uid
 VALOR, PRECO, FORA = -96, -92, 300000000   # a partir do uid; antes do ponteiro de tipo, entao recuam no veterano
@@ -41,7 +41,7 @@ def todos_os_jogadores(jogo, mapa, extra, veteranos):
             if len(b) < 180 or len(a) < 8:
                 continue
             indice, u = struct.unpack_from("<iI", b)
-            if not u or indice < 0:
+            if not u or indice not in EXISTE:
                 continue
             (c,) = struct.unpack_from("<Q", b, 4 + extra["contrato"]["Ponteiro"])
             d = jogo.ler(c, TAMANHO) if c else b""

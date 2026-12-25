@@ -51,7 +51,7 @@ function desenharLista() {
   if ($('lista').hidden || !dados) return;
   const l = lateral, b = $('busca');
   encher($('onde'), [['Elenco', 'elenco'], ['Favoritos', 'favoritos'], ['Save', 'save']].map(([n, v]) => el('button', { 'aria-pressed': l.onde === v, clique: () => { l.onde = v; l.achados = null; procurarNaLista(); } }, n)));
-  b.placeholder = l.onde === 'save' ? 'Digite 3 letras do nome' : l.onde === 'elenco' ? 'Buscar no elenco' : 'Buscar nos favoritos';
+  b.placeholder = tr(l.onde === 'save' ? 'Digite 3 letras do nome' : l.onde === 'elenco' ? 'Buscar no elenco' : 'Buscar nos favoritos');
   b.setAttribute('aria-label', b.placeholder);
   $('grupos').hidden = l.onde !== 'elenco';
   encher($('grupos'), GRUPOS.map(([n, g]) => el('button', { 'aria-pressed': l.grupo === g, clique: () => { l.grupo = g; desenharLista(); } }, n)));
@@ -171,10 +171,10 @@ const partes = {
 function circulo([c, nome, y, x]) {
   const n = el('i', {}), sigla = T().siglas.find(z => z[2] === c), b = escolhe(c, 'pos', [n, el('span', {}, sigla ? sigla[0] : nome)], (no, o) => {
     const v = o.ler();
-    n.textContent = v;
+    n.textContent = tr(v);
     n.className = alterado(o) ? 'troca' : v >= 18 ? 'natural' : v >= 15 ? 'bem' : '';
   });
-  b.title = nome;
+  b.title = tr(nome);
   Object.assign(b.style, { gridRow: y + 1, gridColumn: x + 1 });
   return b;
 }
@@ -224,7 +224,7 @@ function barraDaFuncao() {
   if (p.funcao === undefined) p.funcao = dele[0] || '';
   const fn = p.funcao, op = f => el('option', { selected: f === fn }, f), outras = todas.filter(f => !dele.includes(f));
   const escolha = el('select', { 'aria-label': 'Função', 'data-f': 'funcao', muda: () => { p.funcao = escolha.selectedOptions[0].value; mostrar(); } }, dele.length ? el('optgroup', { label: 'Da posição dele' }, dele.map(op)) : null, outras.length ? el('optgroup', { label: 'Outras' }, outras.map(op)) : null, el('option', { value: '', selected: !fn }, 'Sem destaque'));
-  const usarModelo = () => { if (escondido()) return null; const b = chip('Usar um modelo...', modeloNaFicha, { 'data-f': 'modelo', title: 'Atacante rápido, zagueiro forte e outros, já cabendo no CA' }); if (legit()) b.title = 'Atacante rápido, zagueiro forte e outros'; F.vistas.push(() => { b.disabled = !!trava('geral') || !!F.gravando; }); return [b, chip('Copiar como modelo...', virarModelo, { 'data-f': 'copiar', title: 'Guarda os atributos dele para usar em outro jogador' })]; };
+  const usarModelo = () => { if (escondido()) return null; const b = chip('Usar um modelo...', modeloNaFicha, { 'data-f': 'modelo', title: 'Atacante rápido, zagueiro forte e outros, já cabendo no CA' }); if (legit()) b.title = tr('Atacante rápido, zagueiro forte e outros'); F.vistas.push(() => { b.disabled = !!trava('geral') || !!F.gravando; }); return [b, chip('Copiar como modelo...', virarModelo, { 'data-f': 'copiar', title: 'Guarda os atributos dele para usar em outro jogador' })]; };
   if (!fn) return { barra: el('div', { class: 'funcao' }, suave('Função'), escolha, usarModelo()), linha: c => linha(c) };
   const nomeDe = Object.fromEntries([...T().campos.flatMap(g => g.itens), ...T().goleiro].map(([c, n]) => [n, c])), [, essenciais, ajudam] = FUNCOES[fn];
   const e = essenciais.map(n => nomeDe[n]).filter(c => c && (tem(c) || visto(c))), a = ajudam.map(n => nomeDe[n]).filter(c => c && (tem(c) || visto(c)));
@@ -232,14 +232,14 @@ function barraDaFuncao() {
   const encaixe = el('b', {}), subir = el('span', { class: 'chips' });
   if (!escondido()) F.vistas.push(() => {
     const antes = numero(media(c => F.valores[c]), 1), agora = numero(media(valor), 1), fracos = e.filter(c => exibido(valor(c)) < 15).sort((x, y) => valor(x) - valor(y)).slice(0, 3);
-    encaixe.textContent = antes === agora ? agora : antes + ' → ' + agora;
+    encaixe.textContent = tr(antes === agora ? agora : antes + ' → ' + agora);
     encaixe.className = antes === agora ? '' : 'mudou';
     encher(subir, [suave(fracos.length ? 'Vale subir' : 'Essenciais todos em 15 ou mais'), fracos.map(c => chip([nomeDoCampo(c), el('b', {}, exibido(valor(c)))], () => irPara(c), { class: 'chip menor' }))]);
   });
   return {
     barra: el('div', { class: 'funcao' }, suave('Função'), escolha, escondido() ? null : el('span', { class: 'encaixe', title: 'Média dos atributos marcados; os essenciais contam em dobro' }, suave('Encaixe '), encaixe, suave(' de 20')), subir, usarModelo(),
       el('span', { class: 'chave' }, el('span', {}, el('i', { class: 'marca cheia' }), 'Essencial'), el('span', {}, el('i', { class: 'marca vazia' }), 'Ajuda'))),
-    linha: c => { const q = e.includes(c) ? 'cheia' : a.includes(c) ? 'vazia' : '', l = linha(c, el('i', { class: 'marca ' + q })); if (!q) l.classList.add('resto'); else l.title = (q === 'cheia' ? 'Essencial' : 'Ajuda') + ' para ' + fn; return l; }
+    linha: c => { const q = e.includes(c) ? 'cheia' : a.includes(c) ? 'vazia' : '', l = linha(c, el('i', { class: 'marca ' + q })); if (!q) l.classList.add('resto'); else l.title = tr((q === 'cheia' ? 'Essencial' : 'Ajuda') + ' para ' + fn); return l; }
   };
 }
 
@@ -268,7 +268,7 @@ function fisico() {
   const corpoDele = [medida('Altura', 'Altura', 'fisico', 1, lim.Altura, [1, 5], v => numero(v / 100, 2) + ' m', { unidade: ' cm' })];
   if (tem('NascAno') && F.infos.hoje) corpoDele.push(definirIdade());
   const nasceu = el('b', {}), pronto = chip('Deixar pronto para jogar', () => mexer(() => { if (!lesionado) guardar('Condicao', 10000); guardar('Ritmo', 10000); descansar(); }));
-  F.vistas.push(() => { if (tem('NascAno')) nasceu.textContent = escrita(data(valor('NascAno'), valor('NascDia'))); nasceu.className = 'NascAno' in F.novos ? 'mudou' : ''; pronto.disabled = !!trava('fisico') || !!F.gravando; });
+  F.vistas.push(() => { if (tem('NascAno')) nasceu.textContent = tr(escrita(data(valor('NascAno'), valor('NascDia')))); nasceu.className = 'NascAno' in F.novos ? 'mudou' : ''; pronto.disabled = !!trava('fisico') || !!F.gravando; });
   return { classe: 'dupla', ids: [...forma, ...corpoDele], corpo: [
     secao('Forma', forma.map(c => linha(c)), el('div', { class: 'chips' }, pronto), motivo('fisico') || aviso('Muda sozinha com treino, jogos e descanso.')),
     el('div', { estilo: { display: 'grid', gap: '12px' } }, secao('Corpo e idade', corpoDele.map(c => linha(c)), tem('NascAno') ? dado('Nascimento', nasceu) : null, aviso('Ao mudar a idade, muda o ano; o dia e o mês ficam.')), secao('Lesão', lesao()))] };
@@ -294,7 +294,7 @@ function lesao() {
   F.vistas.push(() => {
     const pedida = Object.keys(F.novos).some(c => c.startsWith('Lesao'));
     curar.disabled = !!trava('lesao') || !!F.gravando || pedida;
-    texto.textContent = pedida ? 'Vai ser curado quando você gravar.' : 'O editor antecipa o prazo; quem dá a alta é o jogo, em até duas semanas.';
+    texto.textContent = tr(pedida ? 'Vai ser curado quando você gravar.' : 'O editor antecipa o prazo; quem dá a alta é o jogo, em até duas semanas.');
     texto.className = 'nota' + (pedida ? ' mudou' : '');
   });
   return [dado(nome[0].toUpperCase() + nome.slice(1), max <= 0 ? 'esperando a alta' : 'volta em ' + (min > 0 ? min + ' a ' : 'até ') + s(max, 'dia', 'dias'), 'ruim'), Object.keys(F.curada).length ? el('div', { class: 'chips' }, curar) : null, texto];
@@ -315,7 +315,7 @@ function caracteristicas() {
       const outra = a === bit ? b : b === bit ? a : -1;
       if (outra >= 0 && ligada(outra, valor)) { virar(outra); tirei.push('"' + nomeDe[outra] + '"'); }
     }
-    dica.textContent = tirei.length ? 'Tirei ' + tirei.join(' e ') + ': não combina com esta.' : 'Clique para pôr ou tirar. Quem tem as opostas troca uma pela outra.';
+    dica.textContent = tr(tirei.length ? 'Tirei ' + tirei.join(' e ') + ': não combina com esta.' : 'Clique para pôr ou tirar. Quem tem as opostas troca uma pela outra.');
   });
   const preso = () => !!trava('caracteristicas') || !!F.gravando, mudouEsta = bit => ligada(bit, valor) !== ligada(bit, c => F.valores[c]);
   F.vistas.push(() => {
@@ -327,7 +327,7 @@ function caracteristicas() {
       const caixa = el('i', {}), b = el('button', { class: 'traco', clique: () => trocar(bit) }, caixa, el('span', {}, n));
       F.vistas.push(() => {
         const agora = ligada(bit, valor);
-        caixa.textContent = agora ? '✓' : '';
+        caixa.textContent = tr(agora ? '✓' : '');
         b.setAttribute('aria-pressed', agora);
         b.classList.toggle('tem', agora);
         b.classList.toggle('mudou', mudouEsta(bit));

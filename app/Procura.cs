@@ -328,7 +328,7 @@ namespace EditorInGame
             new DaCompeticao { Nome = "Nota", Casas = 2, Campo = "AverageRating" }, new DaCompeticao { Nome = "xG", Dica = "Gols esperados pelas chances que teve", Casas = 1, Campo = "ExpectedGoals" },
             new DaCompeticao { Nome = "xA", Dica = "Assistências esperadas pelos passes que deu", Casas = 1, Campo = "ExpectedAssists" }, new DaCompeticao { Nome = "Dribles", Dica = "Dribles certos, no total", Campo = "DribblesMade" },
             new DaCompeticao { Nome = "Desarmes", Dica = "No total", Campo = "TackleCompleted" }, new DaCompeticao { Nome = "Cortes", Dica = "No total", Campo = "Clearances" },
-            new DaCompeticao { Nome = "Cabeça", Dica = "Disputas de cabeça ganhas, no total", Campo = "HeaderCompleted" }, new DaCompeticao { Nome = "Faltas", Dica = "Faltas cometidas, no total", Campo = "FoulsMade" },
+            new DaCompeticao { Nome = "Cabeça", Dica = "Disputas de cabeça ganhas, no total", Campo = "HeaderCompleted" }, new DaCompeticao { Nome = "Faltas feitas", Dica = "Faltas cometidas, no total", Campo = "FoulsMade" },
             new DaCompeticao { Nome = "Faltas sofridas", Dica = "No total", Campo = "FoulsAgainst" }, new DaCompeticao { Nome = "Melhor em campo", Dica = "Jogos em que foi o melhor em campo", Campo = "PlayerOfTheMatchAwards" },
             new DaCompeticao { Nome = "Amarelos", Campo = "YellowCards" }, new DaCompeticao { Nome = "Vermelhos", Campo = "RedCards" }
         };

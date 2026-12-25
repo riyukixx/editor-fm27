@@ -1,0 +1,37 @@
+# O GitHub compila o app a partir deste codigo, roda os testes e registra de onde o arquivo saiu.
+# So o app: o mod usa bibliotecas do proprio FM, que nao podem ficar aqui.
+name: Montar o app
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  montar:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Compilar e testar
+        shell: powershell
+        run: ./_tools/compilar_app.ps1
+      - name: Conferir se todo texto tem ingles
+        shell: powershell
+        run: python _tools/conferir_traducao.py
+      - name: Mostrar a soma do arquivo
+        shell: powershell
+        run: (Get-FileHash 'stages\02_implementar\output\Editor FM27.exe').Hash
+      - uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: stages/02_implementar/output/Editor FM27.exe
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Editor FM27
+          path: stages/02_implementar/output/Editor FM27.exe
+          if-no-files-found: error

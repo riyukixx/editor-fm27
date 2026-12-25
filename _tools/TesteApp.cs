@@ -687,12 +687,17 @@ namespace EditorInGame
         {
             var p = Json(s, "api/preferencias");
             Ok(!(bool)p["legit"] && A(p["buscas"]).Count == 0, "modo legit desligado e sem buscas no comeco");
+            string doWindows = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "pt" ? "pt" : "en";
+            Ok((string)p["idioma"] == doWindows, "sem escolha, o idioma e o do Windows");
+            Ok((string)Enviar(s, "api/preferencias", new Dictionary<string, object> { { "idioma", "en" } }, s.Chave)["idioma"] == "en" && (string)Enviar(s, "api/preferencias", new Dictionary<string, object> { { "idioma", "pt" } }, s.Chave)["idioma"] == "pt", "troca o idioma");
+            Ok((string)Enviar(s, "api/preferencias", new Dictionary<string, object> { { "idioma", "<x>" } }, s.Chave)["idioma"] == doWindows, "idioma que nao existe volta para o do Windows");
+            Enviar(s, "api/preferencias", new Dictionary<string, object> { { "idioma", "en" } }, s.Chave);
             Func<string, string> primeiro = delegate(string q) { var l = A(Json(s, q)["linhas"]); return (string)D(l[0])["nome"]; };
             string porCA = primeiro("api/buscar?nome=jogador");
             Enviar(s, "api/preferencias", new Dictionary<string, object> { { "legit", true } }, s.Chave);
             var salva = new Dictionary<string, object> { { "nome", "Pontas <b>" }, { "filtro", new Dictionary<string, object> { { "de", 18 }, { "atributos", new[] { new Dictionary<string, object> { { "campo", "Pace" }, { "min", 14 } } } } } } };
             p = Enviar(s, "api/preferencias", new Dictionary<string, object> { { "buscas", new[] { salva } } }, s.Chave);
-            Ok((bool)p["legit"] && (string)D(A(p["buscas"])[0])["nome"] == "Pontas <b>" && (int)D(D(A(p["buscas"])[0])["filtro"])["de"] == 18, "guarda o modo e as buscas sem perder um do outro");
+            Ok((bool)p["legit"] && (string)D(A(p["buscas"])[0])["nome"] == "Pontas <b>" && (int)D(D(A(p["buscas"])[0])["filtro"])["de"] == 18 && (string)p["idioma"] == "en", "guarda o modo e as buscas sem perder um do outro");
             Ok(new Preferencias(Path.Combine(pasta, "preferencias.json")).Legit && !File.Exists(Path.Combine(pasta, "preferencias.json.novo")), "as escolhas valem na proxima abertura");
             var l1 = A(Json(s, "api/buscar?nome=jogador")["linhas"]);
             bool caro = true;

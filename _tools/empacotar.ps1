@@ -21,7 +21,8 @@ New-Item -ItemType Directory -Force "$pasta\mod", "$medidor\_tools", "$medidor\.
 
 Copy-Item "$app\Editor FM27.exe" $pasta
 Copy-Item (Join-Path $PSScriptRoot 'pacote\*.cmd') $pasta
-Copy-Item (Join-Path $raiz 'README.md') "$pasta\LEIA-ME.txt"
+Copy-Item (Join-Path $raiz 'README.pt-BR.md') "$pasta\LEIA-ME.txt"
+Copy-Item (Join-Path $raiz 'README.md') "$pasta\README.txt"
 Copy-Item (Join-Path $raiz 'LICENSE') "$pasta\LICENCA.txt"
 Copy-Item "$app\EditorInGame.dll", (Join-Path $PSScriptRoot 'pacote\instalar.ps1') "$pasta\mod"
 Copy-Item -LiteralPath $bepinex "$pasta\mod\bepinex.zip"

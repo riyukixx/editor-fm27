@@ -1,82 +1,89 @@
 # Editor FM27
 
-Editor de saves para o Football Manager 27, com o jogo aberto. É um app do Windows que conversa com um mod instalado no FM.
+[Português](README.pt-BR.md)
 
-**Versão de teste.** Até agora só foi usado no PC de quem fez. Faça uma cópia do seu save antes de editar. Se algo der errado, conte em Issues, na página do GitHub.
+A save editor for Football Manager 27 that works while the game is open. It is a Windows app that talks to a mod installed in FM. The app is in English and Portuguese: pick the language in the bottom left corner.
 
-Feito para saves próprios, fora do modo online. Não ativa nem imita o In-Game Editor pago, e não tem ligação com a Sports Interactive nem com a SEGA.
+**Test version.** So far it has only been used on its author's PC. Back up your save before editing. If something goes wrong, tell us in Issues, on the GitHub page.
 
-## O que faz
-- Jogadores: atributos, ocultos, CA e PA, posições, pés, características, altura, idade, moral, lesão, contrato e transferência.
-- Clube: dinheiro, reputação, instalações, estádio e comissão técnica.
-- Treino: foco, intensidade, posição e as sessões da semana.
-- Base: os garotos da próxima fornada antes de eles chegarem.
-- Análise: estatísticas do time e dos jogadores, comparação, busca, jogadores parecidos e escalação.
-- Modo legit: esconde CA, PA e ocultos para quem não quer ver.
+Made for your own saves, outside online mode. It is a fan project, not affiliated with Sports Interactive or SEGA.
 
-## O que precisa ter
-- Windows 10 ou 11 de 64 bits, com o Microsoft Edge.
-- Football Manager 27 da Steam. Testado na versão 27.2.1, com o jogo em português.
-- Internet na primeira vez que abrir o FM depois de instalar.
+## What it does
+- Players: attributes, hidden attributes, CA and PA, positions, feet, traits, height, age, morale, injury, contract and transfer.
+- Club: finances, reputation, facilities, stadium and staff.
+- Training: focus, intensity, position and the week's sessions.
+- Youth: the youngsters of the next intake before they arrive.
+- Analysis: team and player stats, comparison, search, similar players and lineup.
+- Legit mode: hides CA, PA and hidden attributes if you don't want to see them.
 
-O BepInEx, programa gratuito que carrega mods em jogos, já vem no pacote. O instalador põe ele no FM se faltar.
+## What you need
+- Windows 10 or 11, 64-bit, with Microsoft Edge.
+- Football Manager 27 from Steam. Tested on version 27.2.1, with the game in English and in Portuguese.
+- An internet connection the first time you open FM after installing.
 
-## Como instalar
-1. Feche o FM.
-2. Baixe o zip do Editor FM27 em Releases, na página do GitHub, e extraia numa pasta sua, como Documentos. Não use a pasta do FM nem Arquivos de Programas.
-3. Dê dois cliques em "Instalar o mod.cmd". Ele acha o FM sozinho, põe o BepInEx se faltar, põe o mod e diz se deu certo.
-4. Abra o FM. Se o BepInEx acabou de ser instalado, a primeira vez demora mais e precisa de internet.
+BepInEx, a free program that loads mods into games, comes in the package. The installer adds it to FM if it is missing.
 
-Uma janela preta passa a abrir junto com o FM. É do BepInEx: não a feche, porque o jogo fecha junto.
+## How to install
+1. Close FM.
+2. Download the Editor FM27 zip from https://github.com/riyukixx/editor-fm27/releases (the green Code button only downloads the source code) and extract it to a folder of yours, such as Documents. Don't use the FM folder or Program Files.
+3. Double-click "Instalar - Install.cmd". It finds FM by itself, adds BepInEx if it is missing, adds the mod and tells you if it worked.
+4. Open FM. If BepInEx was just installed, the first time takes longer and needs an internet connection.
 
-O app não tem assinatura digital, então o Windows pode avisar que o programa é desconhecido.
+A black window will now open together with FM. It belongs to BepInEx: don't close it, because the game closes with it.
 
-## Como usar
-1. Abra o FM e carregue o save.
-2. Abra o "Editor FM27.exe". Ele se liga ao jogo sozinho.
-3. Mude o que quiser e clique em gravar.
-4. Passe um dia no jogo para ver a mudança, e salve o jogo no FM para ela ficar.
+The app has no digital signature, so Windows may warn you that the program is unknown.
 
-Antes da primeira gravação, o mod guarda uma cópia do save em "backups do editor", dentro da pasta de documentos do FM27. Para voltar a uma cópia, use a tela Conexão do app, com o FM fechado. Mesmo assim, faça a sua própria cópia de um save importante.
+## How to use
+1. Open FM and load your save.
+2. Open "Editor FM27.exe". It connects to the game by itself.
+3. Change what you want and click Save changes.
+4. Advance a day in the game to see the change, and save the game in FM to keep it.
 
-## Quando o FM atualizar
-O app para de editar, porque os lugares da memória mudam. Isso é de propósito, para não estragar o save.
+Before the first change, the mod stores a backup of the save in "backups do editor", inside the FM27 documents folder. To go back to a backup, use the Connection screen in the app, with FM closed. Even so, make your own copy of any important save.
 
-1. Abra o FM, carregue um save com clube e não edite nada.
-2. No app, abra Conexão e clique em "Refazer o que falta". Leva de 7 a 15 minutos. Não mexa no jogo.
-3. Feche e abra o FM.
+## When FM gets an update
+The app stops editing, because the places in memory change. This is on purpose, so your save isn't damaged.
 
-O que pode continuar faltando:
-- Ocultos: precisam de um save de clube grande, com bons treinadores.
-- Aviso de CA: precisa ser medido em dois saves diferentes.
-- Base: só num save a umas três semanas da fornada.
-- Jogadores de 30 anos ou mais: só num save que já passou de uma temporada para outra.
-- Treino: o botão não refaz. Precisa de uma versão nova do editor.
+1. Open FM in English or Portuguese, load a save where you have a club, and don't edit anything.
+2. In the app, open Connection and click "Rebuild what is missing". It takes 7 to 15 minutes. Don't touch the game.
+3. Close and open FM.
 
-Se a atualização mudar demais o jogo, o botão pode não dar conta, e será preciso uma versão nova do editor.
+What may still be missing:
+- Hidden attributes: they need a save with a big club and good coaches.
+- CA warning: it has to be measured in two different saves.
+- Youth: only in a save about three weeks from the youth intake.
+- Players aged 30 or older: only in a save that has already gone from one season to the next.
+- Training: the button doesn't rebuild it. It needs a new version of the editor.
 
-## Se algo não funcionar
-- O app não se liga ao FM: veja se o mod está instalado e se o save está carregado. Tente fechar e abrir os dois.
-- O instalador diz que já existe outro carregador de mods: ele não troca o que já está lá. O editor precisa do BepInEx 6 para jogos IL2CPP (testado com a compilação 793, de https://builds.bepinex.dev/projects/bepinex_be). Veja com quem fez o seu outro mod se ele funciona com essa versão.
-- Um campo aparece bloqueado: o valor da memória não bateu com o do jogo. Passe um dia e tente de novo.
-- O jogo está em outro idioma: não foi testado. Alguns nomes aparecem em português mesmo assim, e o mapa das características pode não ser aprovado depois de uma atualização.
+If the update changes the game too much, the button may not be enough, and a new version of the editor will be needed.
 
-## Como remover
-Feche o FM e dê dois cliques em "Remover o mod.cmd". Depois apague a pasta do app. Os saves e as cópias não são tocados.
+## If something doesn't work
+- The app doesn't connect to FM: check that the mod is installed and the save is loaded. Try closing and opening both.
+- The installer says there is already another mod loader: it doesn't replace what is already there. The editor needs BepInEx 6 for IL2CPP games (tested with build 793, from https://builds.bepinex.dev/projects/bepinex_be). Ask the author of your other mod if it works with that version.
+- A field is locked: the value in memory didn't match the game. Advance a day and try again.
+- The game is in another language: only English and Portuguese were tested. The app should still work, but some maps can't be rebuilt after an update.
 
-O BepInEx fica, porque outros mods podem usar. Se quiser tirar também, apague da pasta do FM: a pasta BepInEx, a pasta dotnet, o winhttp.dll, o doorstop_config.ini e o .doorstop_version. Isso desliga todos os mods.
+## How to remove
+Close FM and double-click "Remover - Remove.cmd". Then delete the app folder. Your saves and backups are not touched.
 
-## Para avisar de um problema
-Abra uma Issue na página do GitHub e conte: a versão do FM (aparece no menu inicial), o idioma do jogo, o que você fez e o que apareceu na tela. Se o mod não abriu, junte o arquivo BepInEx\LogOutput.log da pasta do FM. Leia o arquivo antes de mandar, porque ele pode citar pastas do seu PC.
+BepInEx stays, because other mods may use it. If you want to remove it too, delete these from the FM folder: the BepInEx folder, the dotnet folder, winhttp.dll, doorstop_config.ini and .doorstop_version. This turns off every mod.
 
-## Para quem quer mexer no código
-O mod fica em `mod`, o app em `app` e os scripts em `_tools`. Compila com o csc.exe que já vem no Windows, com o FM e o BepInEx instalados:
+## Reporting a problem
+Open an Issue on the GitHub page and tell us: the FM version (shown in the main menu), the game's language, what you did and what appeared on the screen. If the mod didn't load, attach the file BepInEx\LogOutput.log from the FM folder. Read the file before sending it, because it may mention folders on your PC.
+
+## Privacy and trust
+The app and the mod don't send anything to the internet: they only talk to each other, inside your PC. BepInEx downloads files from Unity the first time FM opens with it.
+
+All the code is here, and GitHub builds the app from it and runs the tests after every change, in the Actions tab.
+
+## If you want to work on the code
+The mod is in `mod`, the app in `app` and the scripts in `_tools`. The code comments are in Portuguese; the English texts are in `app/tela/ingles.js`. It compiles with the csc.exe that comes with Windows, with FM and BepInEx installed:
 
     powershell -ExecutionPolicy Bypass -File _tools\compilar.ps1
     powershell -ExecutionPolicy Bypass -File _tools\compilar_app.ps1
 
-Para montar o zip (`_tools\empacotar.ps1`), é preciso o Python 3.12 com numpy e o zip oficial do BepInEx 793 em `_tools\pacote\bepinex`. O código é da licença MIT.
+To build the zip (`_tools\empacotar.ps1`) you need Python 3.12 with numpy and the official BepInEx 793 zip in `_tools\pacote\bepinex`. The code is under the MIT license.
 
-## O que vai junto
-- BepInEx 6, compilação 793, o oficial e sem mudanças. As licenças e os endereços do código estão em "mod\licencas do BepInEx".
-- Python e numpy, usados só para refazer os mapas. As licenças estão em medidor\python.
+## What comes with it
+- BepInEx 6, build 793, official and unchanged. The licenses and source addresses are in "mod\licencas do BepInEx".
+- Python and numpy, used only to rebuild the maps. The licenses are in medidor\python.

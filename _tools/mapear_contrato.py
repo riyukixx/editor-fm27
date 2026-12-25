@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mapear_estadio import Jogo, pelo_canal  # noqa: E402
+from mapear_estadio import EXISTE, Jogo, pelo_canal  # noqa: E402
 
 CAMPOS = {"Lealdade": 56, "EntrouDia": 76, "EntrouAno": 78, "Tempo": 84, "TempoAntes": 85, "Felicidade": 90, "Satisfacao": 92,
           "Camisa": 93, "TempoFuturo": 184, "AnoDoFuturo": 188}
@@ -45,6 +45,57 @@ ITENS = {
 # O jogo mostra estes na lista de bonus, junto com os premios por titulo, que ficam em outro lugar; os outros, na de clausulas.
 # Cada lista vem na ordem da memoria.
 BONUS = {32, 33, 34, 37, 38, 39}
+# O mapa guarda os nomes em portugues, seja qual for a lingua do FM, e o app traduz (app/tela/ingles.js). Tipo novo fica com o nome que o jogo mostrar.
+EM_PORTUGUES = {
+    0: "Cláusula de Rescisão",
+    1: "Cláusula de Dispensa por Despromoção",
+    2: "Cláusula de Dispensa por Falhar Promoção",
+    3: "Aumento Salarial Anual",
+    4: "Aumento salarial por promoção",
+    5: "Redução salarial por despromoção",
+    8: "Percentagem de Comissão de Venda",
+    10: "Prémio de Golo após atingir Marca na Época",
+    11: "Extensão de 1 Ano Após Jogos na Liga (Última Época)",
+    13: "Salário após alcançar os jogos da liga de clube",
+    14: "Aumento salarial por subida à Divisão de Topo",
+    15: "Redução salarial por descida da Divisão de Topo",
+    16: "Cláusula de Rescisão (Clubes Estrangeiros)",
+    18: "Cláusula de Rescisão (Clubes Nacionais)",
+    19: "Salário Após Internacionalizações",
+    22: "Opção de Extensão de Contrato pelo Clube",
+    25: "Extensão de 1 Ano Após Jogos na Liga (Promovido Última Época)",
+    26: "Extensão de 1 Ano Após Jogos na Liga (Evitou Descida na Última Época)",
+    27: "Cláusula de Rescisão (Clubes na UEFA Champions League)",
+    30: "Cláusula Rescisão Por Lesão",
+    32: "Bónus por Presença",
+    33: "Bónus por Golo marcado",
+    34: "Jogo sem sofrer Golos",
+    37: "Prémio Por Internacionalização",
+    38: "Bónus de Suplente Não Utilizado",
+    39: "Prémio por assistências",
+    40: "Bónus de Época Por Assistências",
+    41: "Bónus de Época Combinado de Golos e Assistências",
+    55: "Cláusula de Rescisão Activa de Descida",
+    56: "Cláusula de Rescisão por Falhar Promoção Activa",
+}
+TEMPOS = {
+    1: "Estrela",
+    2: "Jogador Importante",
+    3: "Titular Regular",
+    4: "Jogador de Plantel",
+    5: "Arma Secreta",
+    7: "Jogador Secundário",
+    9: "Reserva de Emergência",
+    10: "Promessa em Ascensão",
+    11: "Promessa de Futuro",
+    13: "Jogador Jovem",
+    14: "Titular do Equipa B",
+    15: "Guarda-redes Titular",
+    16: "Guarda-redes de Taças",
+    17: "Guarda-redes de Taças Nacionais",
+    20: "Guarda-redes Suplente",
+    22: "Jogador Excedentário",
+}
 POR_TIPO, MINIMO, NADA = 14, 8, 0xFFFF
 
 
@@ -71,7 +122,7 @@ def contratos(jogo, mapa, extra, liga):
             continue
         indice, uid = struct.unpack_from("<iI", x)
         (c,) = struct.unpack_from("<Q", x, liga["contrato"] - 8)
-        b = jogo.ler(c, TAMANHO) if uid and indice >= 0 and c else b""
+        b = jogo.ler(c, TAMANHO) if uid and indice in EXISTE and c else b""
         if len(b) < TAMANHO or b[:8] != tipo or struct.unpack_from("<Q", b, liga["jogador_no_contrato"])[0] != o:
             continue
         ini, fim, cabe = struct.unpack_from("<3Q", b, LISTA)
@@ -251,10 +302,10 @@ def main():
         erros.append(provas[-1])
 
     if not erros:
-        itens = ["%d|%s|%s|%s|%s" % (t, *(ITENS[t] if t in provados else ("fixo", "", "")), nomes[t]) for t in sorted(nomes)]
+        itens = ["%d|%s|%s|%s|%s" % (t, *(ITENS[t] if t in provados else ("fixo", "", "")), EM_PORTUGUES.get(t, nomes[t])) for t in sorted(nomes)]
         (saida / "mapa-contrato.json").write_text(json.dumps(
             {"build": mapa["build"], "campos": CAMPOS, "lista": LISTA, "vaga": vaga, "itens": itens,
-             "tempos": ["%d|%d|%s" % (t, *tempos[t]) for t in sorted(tempos)]}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+             "tempos": ["%d|%d|%s" % (t, tempos[t][0], TEMPOS.get(t, tempos[t][1])) for t in sorted(tempos)]}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     texto = "pass" if not erros else "fail: " + "; ".join(erros[:8])
     (saida / "check-contrato.md").write_text(texto + "\n\n" + "".join("- %s\n" % p for p in provas), encoding="utf-8")
     print(texto, *provas, sep="\n")

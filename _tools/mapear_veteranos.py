@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mapear_estadio import Jogo, perguntar  # noqa: E402
+from mapear_estadio import EXISTE, Jogo, perguntar  # noqa: E402
 
 ANTES, DEPOIS = 1100, 220   # quanto ler em volta do ponteiro de tipo
 MINIMO = 100                # veteranos nos elencos, para a prova valer; no primeiro ano de um save ha so uns 30
@@ -64,7 +64,7 @@ def main():
         for o in donos:
             x = jogo.ler(o - ANTES, ANTES + DEPOIS)
             indice, uid = struct.unpack_from("<iI", x.ljust(ANTES + DEPOIS, b"\0"), ANTES + dist - 4)
-            if um(o) == tipo and uid and indice >= 0:
+            if um(o) == tipo and uid and indice in EXISTE:
                 gente[uid] = (indice, x, o)
                 no_time += um(o + tr["time"] - recuo) in donos[o]
         ca, pa = mapa["habilidade"]["CA"], mapa["habilidade"]["PA"]

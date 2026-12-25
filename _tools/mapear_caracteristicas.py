@@ -48,6 +48,30 @@ NOMES = {
     57: "Flecte Para o Centro Desde a Ala Esquerda", 58: "Flecte Para o Centro Desde a Ala Direita", 59: "Cruza Cedo",
     60: "Conduz a bola para longe da zona defensiva", 63: "Joga Com Os Pés",
 }
+# Os mesmos com o FM em ingles. O mapa guarda sempre os em portugues, e o app traduz (app/tela/ingles.js).
+EM_INGLES = {
+    0: "Runs With Ball Down Left", 1: "Runs With Ball Down Right", 2: "Runs With Ball Through Center",
+    3: "Gets Into Opposition Area", 4: "Moves Into Channels", 5: "Gets Forward Whenever Possible",
+    6: "Plays Short Simple Passes", 7: "Tries Killer Balls Often", 8: "Shoots From Distance", 9: "Shoots With Power",
+    10: "Places Shots", 11: "Curls Ball", 12: "Likes To Round Keeper",
+    13: "Likes To Try To Beat Offside Trap", 14: "Uses Outside Of Foot", 15: "Marks Opponent Tightly",
+    16: "Winds Up Opponents", 17: "Argues With Officials", 18: "Plays With Back To Goal",
+    19: "Comes Deep To Get Ball", 20: "Plays One-Twos", 21: "Likes To Lob Keeper",
+    22: "Dictates Tempo", 23: "Attempts Overhead Kicks", 24: "Looks For Pass Rather Than Attempting To Score",
+    25: "Plays No Through Balls", 26: "Stops Play", 27: "Knocks Ball Past Opponent",
+    28: "Moves Ball To Right Foot Before Dribble Attempt", 29: "Moves Ball To Left Foot Before Dribble Attempt",
+    30: "Dwells On Ball", 31: "Arrives Late In Opponents' Area", 32: "Tries To Play Way Out Of Trouble",
+    33: "Stays Back At All Times", 34: "Avoids Using Weaker Foot", 35: "Tries Tricks", 36: "Tries Long Range Free Kicks",
+    37: "Dives Into Tackles", 38: "Does Not Dive Into Tackles",
+    39: "Cuts Inside From Both Wings", 40: "Hugs Line", 41: "Gets Crowd Going",
+    42: "Tries First Time Shots", 43: "Tries Long Range Passes", 44: "Likes Ball Played Into Feet",
+    45: "Hits Free Kick With Power", 46: "Likes To Beat Opponent Repeatedly",
+    47: "Likes To Switch Ball To Wide Areas", 50: "Possesses Long Flat Throw",
+    51: "Runs With Ball Often", 52: "Runs With Ball Rarely", 54: "Does Not Move Into Channels",
+    55: "Uses Long Throw To Start Counter Attacks", 56: "Refrains From Taking Long Shots",
+    57: "Cuts Inside From Left Wing", 58: "Cuts Inside From Right Wing", 59: "Crosses Early",
+    60: "Brings Ball Out of Defense", 63: "Plays With Feet",
+}
 
 
 def main():
@@ -78,14 +102,17 @@ def main():
     vistos = [x for x in grupo if r.get("pessoa:%d/PlayerTraitsVisible" % x[1]) == "True"]
     r = perguntar(["pessoa:%d/PlayerTraitsCount" % i for _, i, _ in vistos])
     contas = sum(r.get("pessoa:%d/PlayerTraitsCount" % i) == str(len(ligadas(m))) for _, i, m in vistos)
-    certos, achadas, errados = 0, set(), []
+    certos, achadas, errados, lingua = 0, set(), [], None
     mostram = [x for x in vistos if r.get("pessoa:%d/PlayerTraitsCount" % x[1]) != "0"]
     for n in range(0, len(mostram), 40):
         parte = mostram[n:n + 40]
         q = perguntar(["pessoa:%d/PlayerTraits|Text" % i for _, i, _ in parte])
         for _, i, m in parte:
-            textos = {v for p, v in q.items() if p.startswith("pessoa:%d/PlayerTraits|Text#" % i) and p.endswith("/Text")}
-            if textos == {NOMES[k] for k in ligadas(m)}:
+            # O ingles do Reino Unido escreve Centre e Defence.
+            textos = {v.replace("Centre", "Center").replace("Defence", "Defense") for p, v in q.items() if p.startswith("pessoa:%d/PlayerTraits|Text#" % i) and p.endswith("/Text")}
+            # A lingua e a da primeira pessoa que bate com uma das duas listas, e vale para todas.
+            lingua = lingua or next((n for n in (NOMES, EM_INGLES) if textos & set(n.values())), None)
+            if lingua and textos == {lingua[k] for k in ligadas(m)}:
                 certos += 1
                 achadas |= ligadas(m)
             else:
@@ -94,7 +121,9 @@ def main():
               "Quantidade igual a do jogo em %d de %d jogadores observados" % (contas, len(vistos)),
               "Textos iguais aos do jogo em %d de %d jogadores, com %d caracteristicas diferentes" % (certos, len(mostram), len(achadas))]
     erros = []
-    if contas < len(vistos) or errados:
+    if mostram and not lingua:
+        erros.append("ponha o FM em portugues ou em ingles para refazer este")
+    elif contas < len(vistos) or errados:
         erros.append("nao batem com o jogo: %s" % (errados[:5] or "quantidade"))
     if len(mostram) < 25 or len(achadas) < 25:
         erros.append("poucos jogadores observados para provar")

@@ -51,6 +51,10 @@ class Modulo(ctypes.Structure):
 k.Module32First.argtypes = k.Module32Next.argtypes = [wintypes.HANDLE, ctypes.POINTER(Modulo)]
 
 
+# O numero de ordem de quem existe no save. Memoria ja solta passa pela varredura com numeros absurdos: vi 1666526584 num save de 209 mil jogadores.
+EXISTE = range(10_000_000)
+
+
 class Jogo:
     def __init__(self):
         lista = subprocess.run(["tasklist", "/FI", "IMAGENAME eq fm.exe", "/FO", "CSV", "/NH"], capture_output=True, text=True).stdout

@@ -1,0 +1,414 @@
+"build": "([^"]+)"
+"build"\s*:\s*"([^"]+)"
+"CA": (-?\d+),\s*"PA": (-?\d+)
+"campos": \{([^}]*)\}
+"contrato": \{([^}]*)\}
+"distancia": (\d+)
+"distancia_do_tipo": (\d+)
+"erro": ([\d.]+)
+"habilidade"\s*:\s*null|"sem_prova"\s*:\s*\[\s*"
+"itens": \[([^\]]*)\]
+"lista": (\d+)
+"lugar": (\d+)
+"ponteiro_a_partir_do_uid": null
+"recuo": (\d+)
+"tipo": "0x([0-9a-f]+)"
+"tipo_comissao": "0x([0-9a-f]+)"
+"tipo_estadio": "0x([0-9a-f]+)"
+"tipo_time": "0x([0-9a-f]+)"
+"vaga": true
+$1u00AD
+&liga={}
+&pequena=1
+(antes de voltar
+(antes do editor
+(esta semana)
+(recomendado)
+(xa)
+(xA)
+(xg)
+(xG)
+\b(sub|u)[- ]?\d\d\b|^sem divis
+^(.+) \((antes do editor|antes de voltar) \d{4}-\d\d-\d\d \d\dh\d\dm\d\d\)\.fm$
+^(\S+ \S+) (?:(contrato de|lesao de|clube|instalacoes|estadio|comissao) )?(.+?) uid=(\d+)((?: \w+ -?\d+>-?\d+)+)$
+^(\S+ \S+) Transferido (.+) UID (\d+): clube (\d+)>(\d+)$
+^(treino:|semana:|tatica/)
+^[kKmMbB]
+^\s*["u201Cu201Du201Eu00AB](.+)["u201Cu201Du00BB]
+^{}(\d{4}-\d\d-\d\d \d\dh\d\dm\d\d)\)\.fm$
+^Item(\d+)(Valor|Extra|Tipo)$
+_tools\refazer_mapas.py
+{} com o jogo. Edição bloqueada
+{} de {} medidos
+{} de CA {} da média da liga
+{} de fora
+{} é melhor em {}{} e {} em {}.{}
+{} jogos ({} como titular), {} minutos, nota {}, {}{}
+{} Salve o jogo para manter
+{} uid={}{}
+{}).fm
+{}, {} MB
+{}.fm
+{}.json
+{}.novo
+{}.parcial
+{}.png
+{}/{} às {}
+{}/{}/{} às {}
+{}; charset=utf-8
+{}|AddOnNameString,AddOnValueString
+{}|Name,UniqueId
+{}|Name,UniqueId,PrimaryClubJobRecord/JobString
+{}|Players,Name,Club/Name
+{}|UniqueId,Name,SquadNumber
+{}|YouthIntakeStatus,YouthIntakeGrade
+{}Date
+{}Extra
+{}Feche e abra o FM para a edição usar os mapas novos
+{}Name
+{}OOPTraining
+{}Reputation
+{}Tipo
+{}Valor
+{}Workload
+|Competition/Name,{}
+=ClubAppearancesThisSeason
+=ClubAssistsThisSeason
+=ClubAverageRatingThisSeason
+=ClubGoalsThisSeason
+=Condition
+100% é igual. Um ponto de diferença em todos os atributos dá 90%{}
+1-100 arredondado
+-3.12 -u "{}" --app
+A média é de {} {} {} com pelo menos {} minutos
+A média é destes colegas
+A média é destes do seu elenco
+ABCDE
+Acceleration
+Adaptability
+AerialReach Handling Concentration Balance
+Age
+Aggression
+Agility
+Agility Balance
+Alvo
+amarelo e
+amarelos e
+Ambition
+antes de voltar
+Anticipation
+App
+--app="{}" --user-data-dir="{}" --window-size=1320,860 --no-first-run --no-default-browser-check --disable-background-mode --disable-sync --disable-extensions
+Appearances
+Assists
+até
+Atributo gravado em
+atributo não bate
+atributo sobe
+atributos não batem
+atributos sobem
+Attacking
+Attribute{}
+Authority
+Available
+backups do editor
+Balance
+BepInEx\plugins\EditorInGame
+Blocks
+Bonus
+Boolean
+Bravery
+CA
+CA {}
+CA {}{}
+CA dos melhores de cada setor.{}
+Cache-Control
+Cansaco
+Carac
+Carac{}
+Carac0
+Chances
+chip grava
+chip menor
+chip menor{}
+chips toda
+Clearances
+Comercial
+Communication
+Composure
+Composure Decisions Vision
+Conceded
+Concentration
+Concentration Positioning Decisions
+Condicao
+Condition
+Conhecido
+CONHECIMENTO E SAÚDE
+Consistency
+Content-Security-Policy
+contrato de
+contrato renovado
+contratos renovados
+Controversy
+Corners
+Crossing
+Crossing Passing Technique Decisions Flair Vision
+Crossing Technique
+cx dia
+dado ajuste
+data:image/png;base64,{}
+Data1 = (\d+)
+Date
+dd'/'MM'/'yyyy
+De{}
+Decisions
+default-src 'self'; img-src data:; frame-ancestors 'none'
+Defending
+Defensor
+Deixar {} para jogar
+desta liga: {}
+Determination
+Dirtiness
+Disabled
+Dribbling
+Dribbling Passing Anticipation Decisions Teamwork Vision
+Dropdown
+duo cab{}
+e {} a outros clubes
+e há mais: digite mais letras
+e parte das mudanças ficou. Não salve o jogo e carregue o save de novo
+Eccentricity
+Editor FM27
+EditorInGame nomes
+EditorInGame ponte
+EditorInGame procura
+Emprestimo
+English
+Enter
+erro que virou gol
+erro\tnada para mudar
+erro\tNão mudei: {}
+erro\to jogo demorou demais para responder
+erro\tpedido que não entendi
+erro\tperguntas demais
+Erros
+está desperdiçando
+está finalizando muito bem
+Estádio{}
+Events
+Expansao
+faixa-aviso toda
+Fatigue
+Fez {} gols em chances que valiam {}{}
+filtrao toda
+filtros so
+Finishing
+Finishing Heading LongShots Technique Anticipation Composure Movement
+Finishing LongShots Technique
+FirstTouch Concentration Composure Decisions Teamwork
+FirstTouch Dribbling Technique
+FÍSICOS
+Flair
+Football Manager
+Football Manager 27
+Friday
+Futuro
+garoto a caminho
+garotos a caminho
+GET
+Goals
+gols e assistencias
+grade evolui
+grade historia
+grade nabase
+grade treinos
+Gravado {} UID {}:{}
+Gravado. Aparece no jogo depois que você passar o dia.{} Salve o jogo para manter
+hab rec
+Handling
+Heading
+Heading Bravery
+Height
+HH:mm
+Hint
+Inicio
+Interceptions
+Item{}
+Item{}{}
+jogador ainda sem retrato antigo ficou
+jogador está
+jogador pronto
+jogador; ele ficou fora
+jogadores ainda sem retrato antigo ficaram
+jogadores está
+jogadores prontos
+jogadores; eles ficaram fora
+jogou só {} minutos
+Jovens
+Judge
+Kicking
+Kicking Throwing FirstTouch Passing Composure Vision
+Km
+Lateral, Ala
+Leadership
+Lesao
+lesao de
+Lesao{}
+linha visto
+Loyalty
+Lugares
+lutador l{}
+M{}L{}A{},{} 0 {} 1 {}L{}A{},{} 0 {} 0 {}Z
+mapa da comissao incompleto
+mapa da fornada sem o campo {}
+mapa da transferencia sem {}
+mapa da transferencia sem itens
+mapa das instalacoes sem {}
+mapa das instalacoes sem Comercial
+mapa do clube sem o campo {}
+mapa do contrato sem {}
+mapa do contrato sem os itens ou os tempos de jogo
+mapa do estadio sem o campo {}
+mapa do mercado sem o campo {}
+mapa num formato que esta versao nao sabe gravar
+mapa sem atributos
+mapa sem o campo {}
+mapa-ca.json incompleto
+marca cheia
+marca vazia
+Marking
+Marking Anticipation Concentration Positioning Teamwork
+Marking Concentration
+Medindo há {}{}. Não mexa no jogo
+Medium
+Meia
+MENTAIS
+Microsoft\Edge\Application\msedge.exe
+Min
+Minutes
+Mod
+mod\t{}\nbuild\t{}\nedita\t1
+Modelo gravado em
+moeda\t50
+Monday
+Motivating
+Motivo
+Movement
+Movement Anticipation Decisions
+mudança {}
+mudança por aplicar
+mudanças {}s
+mudanças por aplicar
+Mudar um atributo em
+n largo
+n ord
+Name
+Não deu em {}{}
+não jogou nesta temporada
+Negotiating
+NFD
+nota alto
+nota ruim
+nota ruim toda
+nota toda
+Nota{}
+O app não conseguiu abrir
+O jogo não respondeu os números de {}{}
+øłđðþßæœı
+OneOnOnes Communication CommandOfArea
+OOPTraining
+PA
+PA {}
+Pace
+Pace Acceleration
+Passing
+Passing Technique
+perc cab
+PESSOAL
+Physiotherapy
+Ponta, Meia esquerda, Meia direita
+Ponte, limpeza: {}
+Ponte, UID {}: {}
+Ponte: {}
+Ponte: {} jogadores, {} clubes, {} da comissao em {} ms
+Ponteiro
+Português
+Position
+Positioning
+Possession
+POST
+Preco
+Premio
+Premio{}
+Pressure
+Professionalism
+Progressivos
+python\python.exe
+quando suave
+Recommended
+Recrutamento
+Reflexes
+Reflexes Anticipation Positioning Agility
+Renovar {} por mais {}
+Reputacao
+Reputation
+rnada mudou
+rosto medio
+Salario
+Satisfacao
+Saturday
+Save copiado: {}
+selinho bom
+Sem copia do save "{}": {}
+Sentados
+ses partida
+setor tat
+Sharpness
+Situacao
+Sobrenome
+Sports Interactive
+Sportsmanship
+Stamina
+Stamina WorkRate
+Strength
+Strength JumpingReach AerialReach
+String
+Sunday
+Tackling
+Tackling Aggression
+Tackling Aggression Anticipation Decisions WorkRate
+Tactical
+Teamwork
+Technical
+Technique
+TÉCNICOS
+Temperament
+Text
+The app couldn't open
+Throwing
+Thursday
+Tit
+toda copias
+Transferido {} UID {}: clube {}>{}
+TREINO
+Treino {}: {}
+True
+Tuesday
+Type
+-u "{}" --app
+UID {}
+use strict
+UTC
+valor+
+Versatility
+Vision
+volta em {}{}
+Voltar o save {} para como estava em {}?{}
+Wednesday
+Workload
+X-Chave
+X-Content-Type-Options
+yyyy-MM-dd HH:mm
+yyyy-MM-dd HH:mm:ss
+yyyy-MM-dd HH'h'mm'm'ss
+Fouls

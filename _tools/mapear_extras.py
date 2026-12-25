@@ -37,7 +37,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "_tools"))
-from mapear_estadio import PASTA, Jogo, times_do_clube  # noqa: E402  (le a memoria do jogo)
+from mapear_estadio import EXISTE, PASTA, Jogo, times_do_clube  # noqa: E402  (le a memoria do jogo)
 UID = 400          # posicao do uid no registro do despejo
 REGISTRO = 808
 
@@ -69,9 +69,10 @@ CONTRATO = {"Ponteiro": 156, "Salario": 32, "InicioDia": 68, "InicioAno": 70, "F
 MORAL = -40
 # A lista de lesoes em aberto: ponteiro a partir do uid, e os campos de cada lesao.
 LESAO = {"Ponteiro": -412, "Inicio": 32, "Dias": 40}
-# Texto de personalidade (FM em portugues) -> (traco, minimo, maximo).
+# Texto de personalidade, com o FM em portugues ou em ingles -> (traco, minimo, maximo).
 TEXTOS = {"Ambicioso": ("Ambition", 15, 20), "Temperamental": ("Temperament", 1, 4),
-          "Cheio de energia": ("Pressure", 15, 20), "Razoavelmente profissional": ("Professionalism", 15, 20)}
+          "Cheio de energia": ("Pressure", 15, 20), "Razoavelmente profissional": ("Professionalism", 15, 20),
+          "Ambitious": ("Ambition", 15, 20), "Spirited": ("Pressure", 15, 20), "Fairly Professional": ("Professionalism", 15, 20)}
 
 
 def perguntar(linhas):
@@ -102,7 +103,7 @@ def despejar(mapa):
     jogadores = {}
     for o in range(0, len(d), REGISTRO):
         uid, indice = struct.unpack_from("<Ii", d, o)
-        if indice >= 0:
+        if indice in EXISTE:
             jogadores[uid] = (indice, d[o + 8:o + REGISTRO])
     return jogadores, {int(u): n for u, n in nomes.items()}
 

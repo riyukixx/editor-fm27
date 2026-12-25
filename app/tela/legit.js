@@ -3,7 +3,7 @@
 const prefs = { legit: false, buscas: [], modelos: [] };
 const legit = () => prefs.legit;
 
-const lerPrefs = () => pedir('/api/preferencias').then(r => { Object.assign(prefs, r); }, () => {});
+const lerPrefs = () => pedir('/api/preferencias').then(r => { Object.assign(prefs, r); usarIdioma(prefs.idioma); }, () => {});
 async function guardarPrefs(mudou) {
   try { Object.assign(prefs, await pedir('/api/preferencias', mudou)); return true; }
   catch (e) { await perguntar(e.message, 'Entendi'); return false; }
@@ -21,6 +21,14 @@ async function trocarLegit() {
 }
 
 const botaoLegit = () => el('button', { class: 'legit', role: 'switch', 'aria-checked': prefs.legit, 'data-f': 'legit', title: prefs.legit ? 'CA, PA e ocultos estão escondidos' : 'Esconde o CA, o PA e os atributos ocultos', clique: trocarLegit }, 'Modo legit', el('i', {}));
+
+async function trocarIdioma(qual) {
+  if (prefs.idioma === qual || !await guardarPrefs({ idioma: qual })) return;
+  usarIdioma(qual);
+  if (dados) { mostrar(); desenharAbas(); } else marcar(true);
+}
+
+const botaoIdioma = () => el('div', { class: 'idioma', role: 'group', 'aria-label': 'Idioma' }, [['pt', 'Português'], ['en', 'English']].map(([q, n]) => el('button', { 'aria-pressed': (ingles ? 'en' : 'pt') === q, 'data-f': 'idioma' + q, lang: q, clique: () => trocarIdioma(q) }, n)));
 
 // ---------- o encaixe: quanto os atributos combinam com uma posicao ----------
 

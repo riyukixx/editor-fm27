@@ -17,7 +17,7 @@ telas.analise = () => {
 function doTime(t) {
   const destaque = ([n, quemE, v]) => { const l = dados.jogadores.linhas.find(x => x.nome === quemE); return el('div', { class: 'dest' }, el('span', {}, n), l ? el('button', { clique: () => abrirEstatisticas(l) }, quemE) : el('span', {}, quemE), el('b', {}, v)); };
   return { classe: 'trio', corpo: [
-    el('div', { estilo: { display: 'grid', gap: '12px' } }, t.blocos.map((b, i) => secao(b.titulo, b.linhas.map(([n, v]) => dado(n, v)), i === 0 && t.forma.length ? dado('Últimos jogos', el('span', { title: 'Do mais antigo ao mais novo' }, t.forma.map(f => el('span', { class: f }, f + ' ')))) : null))),
+    el('div', { estilo: { display: 'grid', gap: '12px' } }, t.blocos.map((b, i) => secao(b.titulo, b.linhas.map(([n, v]) => dado(n, v)), i === 0 && t.forma.length ? dado('Últimos jogos', el('span', { title: 'Do mais antigo ao mais novo' }, t.forma.map(f => el('span', { class: f }, (ingles ? { V: 'W', E: 'D', D: 'L' }[f] : f) + ' ')))) : null))),
     el('section', {}, el('h2', {}, 'Destaques'), t.destaques.map(destaque), el('h2', {}, 'Por 90 minutos'), t.por90.map(destaque), aviso(t.nota)),
     secao('O que os números dizem', t.leitura.map(f => el('p', { class: 'frase' }, f)))] };
 }
@@ -91,7 +91,7 @@ const AREAS = {
   'Pressão e físico': ['Pressões certas', 'Faltas cometidas', 'Faltas sofridas', 'Km corridos', 'Piques'], 'No gol': ['Gols sofridos', 'Defesas', 'Chutes defendidos', 'Gols evitados']
 };
 const NA_RODA = { 'Gols': 'Gols', 'Gols esperados (xG)': 'xG', 'Chutes no gol': 'Chutes', 'Assistências esperadas (xA)': 'xA', 'Passes decisivos': 'Decisivos', 'Passes que avançam o time': 'Avanço', 'Passes certos': 'Passe %', 'Dribles certos': 'Dribles', 'Bolas perdidas': 'Perdas', 'Desarmes': 'Desarmes', 'Interceptações': 'Intercep.',
-  'Bolas recuperadas': 'Recup.', 'Cortes': 'Cortes', 'Disputas de cabeça ganhas': 'Cabeça', 'Pressões certas': 'Pressões', 'Faltas cometidas': 'Faltas', 'Gols sofridos': 'Sofridos', 'Defesas': 'Defesas', 'Chutes defendidos': 'Defesa %', 'Gols evitados': 'Evitados' };
+  'Bolas recuperadas': 'Recup.', 'Cortes': 'Cortes', 'Disputas de cabeça ganhas': 'Cabeça', 'Pressões certas': 'Pressões', get 'Faltas cometidas'() { return ingles ? 'Fouls' : 'Faltas'; } /* so 'Faltas' seria o atributo de cobrar falta */, 'Gols sofridos': 'Sofridos', 'Defesas': 'Defesas', 'Chutes defendidos': 'Defesa %', 'Gols evitados': 'Evitados' };
 const FAIXAS = [[90, 'f4', 'Elite, 90 ou mais'], [70, 'f3', 'Forte, 70 a 89'], [40, 'f2', 'Médio, 40 a 69'], [20, 'f1', 'Abaixo, 20 a 39'], [0, 'f0', 'Fraco, até 19']];
 const faixaDe = p => p < 0 ? 'fx' : FAIXAS.find(f => p >= f[0])[1];
 

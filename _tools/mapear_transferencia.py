@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from mapear_estadio import Jogo, perguntar  # noqa: E402
+from mapear_estadio import EXISTE, Jogo, perguntar  # noqa: E402
 
 # A partir do ponteiro de tipo do jogador: o comeco do objeto (para tras), o time atual, o contrato e o de emprestimo.
 OBJETO, TIME, CONTRATO, EMPRESTIMO = 648, -344, 168, 176
@@ -51,7 +51,7 @@ def main():
         if len(x) < EMPRESTIMO + 8 - TIME:
             continue
         indice, uid = struct.unpack_from("<iI", x, 8 - TIME)
-        if uid and indice >= 0:
+        if uid and indice in EXISTE:
             jogadores[o] = (indice, struct.unpack_from("<Q", x)[0], *struct.unpack_from("<2Q", x, CONTRATO - TIME))
     comeco = {o - OBJETO: o for o in jogadores}
     times, clubes, donos, folga, listas = {}, {}, {}, 0, []

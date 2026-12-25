@@ -147,7 +147,7 @@ function tiposLivres(bonus, menos) {
 
 async function escolherTipo(titulo, bonus, menos, faz) {
   const f = F, livres = tiposLivres(bonus, menos).map(t => ({ nome: t.nome, detalhe: '', t }));
-  const c = await escolher(titulo, 'Procurar', async x => { const r = livres.filter(l => limpo(l.nome).includes(limpo(x))); return r.length ? r : 'Nada com esse nome.'; });
+  const c = await escolher(titulo, 'Procurar', async x => { const r = livres.filter(l => limpo(tr(l.nome)).includes(limpo(x))); return r.length ? r : 'Nada com esse nome.'; });
   if (c && F === f) mexer(() => faz(itemNovo(c.t)));
 }
 

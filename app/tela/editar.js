@@ -129,14 +129,14 @@ function linha(id, marca) {
   const o = F.campos[id], b = el('b', {});
   if (visto(id)) return el('div', { class: 'linha visto', title: visto(id) === '-' ? 'O jogo ainda não mostra' : 'O jogo mostra só uma faixa' }, el('span', {}, marca, o.nome), el('b', { class: 'baixo' }, visto(id)));
   return escolhe(id, 'linha', [el('span', {}, marca, o.nome), b], () => {
-    b.textContent = comoTexto(o, o.ler());
+    b.textContent = tr(comoTexto(o, o.ler()));
     b.className = o.texto ? (alterado(o) ? 'mudou' : o.classe ? o.classe() : '') : corDaNota(o);
   });
 }
 
 function cartao(id) {
   const o = F.campos[id], b = el('b', {});
-  return escolhe(id, 'din', [el('span', {}, o.nome), b], () => { b.textContent = comoTexto(o, o.ler()); b.className = alterado(o) ? 'mudou' : ''; });
+  return escolhe(id, 'din', [el('span', {}, o.nome), b], () => { b.textContent = tr(comoTexto(o, o.ler())); b.className = alterado(o) ? 'mudou' : ''; });
 }
 
 const motivo = parte => { const m = F.bloqueios[parte]; return m && m !== F.bloqueios.geral ? el('p', { class: 'nota ruim' }, m) : null; };
@@ -172,7 +172,7 @@ function habilidades() {
   const caixa = (c, nome, curto) => {
     definir(c, { nome, ler: () => valor(c), por: v => mudarHabilidade(c, v), antes: () => F.valores[c], min: () => c === 'PA' ? valor('CA') : 1, max: 200, campos: [c], parte: 'geral', passos: [1, 5, 10], texto: v => String(v) });
     const b = el('b', {});
-    return escolhe(c, 'hab', [b, el('span', {}, curto)], (no, o) => { b.textContent = o.ler(); b.className = alterado(o) ? 'mudou' : ''; });
+    return escolhe(c, 'hab', [b, el('span', {}, curto)], (no, o) => { b.textContent = tr(o.ler()); b.className = alterado(o) ? 'mudou' : ''; });
   };
   return [caixa('CA', 'CA, capacidade atual', 'CA atual'), recomendado(), caixa('PA', 'PA, capacidade potencial', 'PA potencial')];
 }
@@ -204,11 +204,11 @@ function recomendado() {
   function pintar(pede, agora, antes) {
     const ca = agora.CA, falta = f.tipo === 'jogador' ? pede - ca >= 2 : pede > antes.CA && pede > ca;
     novo = Math.min(200, pede);
-    n.textContent = discreto ? (!falta ? 'Em ordem' : novo <= ca ? 'No limite' : 'Ajustar') : falta ? Math.max(novo, ca) : ca;
+    n.textContent = tr(discreto ? (!falta ? 'Em ordem' : novo <= ca ? 'No limite' : 'Ajustar') : falta ? Math.max(novo, ca) : ca);
     caixa.classList.toggle('falta', falta);
     caixa.disabled = !falta || novo <= ca || !!trava('geral');
-    if (discreto) caixa.title = !falta ? 'A capacidade dele combina com os atributos' : novo <= ca ? 'Passou do máximo: o jogo deve baixar os atributos' : 'Clique para a capacidade dele acompanhar os atributos. Sem isso, o jogo deve baixar todos eles';
-    else caixa.title = !falta ? 'O CA combina com os atributos' : novo <= ca ? 'Passou do máximo de 200: o jogo deve baixar os atributos' : 'Clique para usar. Sem subir o CA, o jogo deve baixar os atributos';
+    if (discreto) caixa.title = tr(!falta ? 'A capacidade dele combina com os atributos' : novo <= ca ? 'Passou do máximo: o jogo deve baixar os atributos' : 'Clique para a capacidade dele acompanhar os atributos. Sem isso, o jogo deve baixar todos eles');
+    else caixa.title = tr(!falta ? 'O CA combina com os atributos' : novo <= ca ? 'Passou do máximo de 200: o jogo deve baixar os atributos' : 'Clique para usar. Sem subir o CA, o jogo deve baixar os atributos');
   }
   return caixa;
 }
