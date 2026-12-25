@@ -147,7 +147,7 @@ namespace EditorInGame
             if (caminho == "/api/estado")
             {
                 Dictionary<string, string> ola = canal.Perguntar(new[] { "ola" });
-                return new Dictionary<string, object> { { "mod", ola["mod"] }, { "app", Assembly.GetExecutingAssembly().GetName().Version.ToString(2) } };
+                return new Dictionary<string, object> { { "mod", ola["mod"] }, { "app", Assembly.GetExecutingAssembly().GetName().Version.ToString(3) } };
             }
             if (caminho == "/api/atualizar")
                 lock (lendo)
