@@ -1,0 +1,22 @@
+{
+ "build": "gp-6b1bd38e-411553240",
+ "tipo_time": "0x4e9e6b8",
+ "times": 24,
+ "bloco": 256,
+ "alvo": 360,
+ "clube_do_time": 48,
+ "reputacao": 168,
+ "no_bloco": {
+  "Treino": 288,
+  "Base": 299,
+  "Jovens": 300,
+  "Recrutamento": 301
+ },
+ "nas_financas": {
+  "Comercial": 2221
+ },
+ "copias": {
+  "Jovens": 2218,
+  "Recrutamento": 2219
+ }
+}

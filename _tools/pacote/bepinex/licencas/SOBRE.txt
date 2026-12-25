@@ -1,0 +1,19 @@
+﻿O BepInEx que vai neste pacote é o oficial, sem nenhuma mudança:
+BepInEx 6.0.0-be.793 (commit dbc82f0), Unity IL2CPP, Windows x64
+https://builds.bepinex.dev/projects/bepinex_be
+
+O BepInEx não foi feito por quem fez este editor. O código dele e o das peças que ele usa estão em:
+BepInEx (LGPL 2.1)            https://github.com/BepInEx/BepInEx
+Il2CppInterop (LGPL 3)        https://github.com/BepInEx/Il2CppInterop
+UnityDoorstop (LGPL 2.1)      https://github.com/NeighTools/UnityDoorstop
+HarmonyX (MIT)                https://github.com/BepInEx/HarmonyX
+MonoMod (MIT)                 https://github.com/MonoMod/MonoMod
+Mono.Cecil (MIT)              https://github.com/jbevain/cecil
+Cpp2IL (MIT)                  https://github.com/SamboyCoding/Cpp2IL
+AsmResolver (MIT)             https://github.com/Washi1337/AsmResolver
+Iced (MIT)                    https://github.com/icedland/iced
+Dobby (Apache 2.0)            https://github.com/jmpews/Dobby
+.NET (MIT)                    https://github.com/dotnet/runtime
+
+As demais peças (AssetRipper, Capstone.NET, Disarm, SemanticVersioning, StableNameDotNet, WasmDisassembler) vêm dentro do próprio BepInEx.
+Você pode trocar o BepInEx por outra compilação: basta instalar a sua na pasta do FM antes deste editor.

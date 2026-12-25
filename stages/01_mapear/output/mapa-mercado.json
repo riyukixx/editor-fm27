@@ -1,0 +1,21 @@
+{
+ "build": "gp-6b1bd38e-411553240",
+ "sexo": 13,
+ "bit_mulher": 4,
+ "valor": -96,
+ "preco": -92,
+ "fora_de_venda": 300000000,
+ "contrato": {
+  "Situacao": 87,
+  "Lista": 80,
+  "MotivoLista": 88,
+  "MotivoEmprestimo": 89,
+  "DataInicio": 68
+ },
+ "titulos": 128,
+ "tamanho_do_titulo": 32,
+ "valor_no_titulo": 24,
+ "trofeus": 152,
+ "tamanho_do_trofeu": 16,
+ "valor_no_trofeu": 8
+}

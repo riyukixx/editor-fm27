@@ -1,0 +1,19 @@
+{
+ "build": "gp-6b1bd38e-411553240",
+ "tipo_time": "0x4e9e6b8",
+ "objeto": 648,
+ "time": -344,
+ "contrato": 168,
+ "emprestimo": 176,
+ "jogador_no_contrato": 8,
+ "time_no_contrato": 16,
+ "itens": [
+  "0x4ee6638",
+  "0x5136fa8",
+  "0x5142848"
+ ],
+ "outro_time_no_contrato": 24,
+ "clube_do_time": 48,
+ "lista": 56,
+ "times": 24
+}

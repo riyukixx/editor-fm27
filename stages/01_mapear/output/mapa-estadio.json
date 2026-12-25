@@ -1,0 +1,15 @@
+{
+  "build": "gp-6b1bd38e-411553240",
+  "tipo_estadio": "0x4faf128",
+  "indice": 8,
+  "nome": 64,
+  "campos": {
+    "Capacidade": 124,
+    "Sentados": 128,
+    "Limite": 132,
+    "Expansao": 140,
+    "Comprimento": 152,
+    "Largura": 154,
+    "Gramado": 168
+  }
+}

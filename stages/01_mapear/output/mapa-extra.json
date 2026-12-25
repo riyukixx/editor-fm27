@@ -1,0 +1,84 @@
+{
+  "build": "gp-6b1bd38e-411553240",
+  "jogadores": 69638,
+  "pes": {
+    "PeEsquerdo": -285,
+    "PeDireito": -284
+  },
+  "ocultos": {
+    "Consistency": -265,
+    "ImportantMatches": -262,
+    "Versatility": -260,
+    "InjuryProneness": -261,
+    "Dirtiness": -268
+  },
+  "personalidade": {
+    "Adaptability": 100,
+    "Ambition": 101,
+    "Loyalty": 102,
+    "Pressure": 103,
+    "Professionalism": 104,
+    "Sportsmanship": 105,
+    "Temperament": 106,
+    "Controversy": 107
+  },
+  "posicoes": {
+    "PosGK": -324,
+    "PosDR": -320,
+    "PosDL": -322,
+    "PosDC": -321,
+    "PosWBR": -310,
+    "PosWBL": -311,
+    "PosDM": -319,
+    "PosMR": -316,
+    "PosML": -318,
+    "PosMC": -317,
+    "PosAMR": -313,
+    "PosAML": -315,
+    "PosAMC": -314,
+    "PosST": -312
+  },
+  "goleiro": {
+    "Handling": -298,
+    "AerialReach": -297,
+    "CommandOfArea": -296,
+    "Communication": -295,
+    "Kicking": -294,
+    "Throwing": -293,
+    "OneOnOnes": -290,
+    "Reflexes": -288,
+    "Eccentricity": -278,
+    "RushingOut": -277,
+    "TendencyToPunch": -276
+  },
+  "medidas": {
+    "Altura": -102,
+    "Condicao": -56,
+    "Ritmo": -60,
+    "Cansaco": -58,
+    "NascDia": 124,
+    "NascAno": 126
+  },
+  "nomes": {
+    "Primeiro": 68,
+    "Sobrenome": 76,
+    "Conhecido": 84
+  },
+  "contrato": {
+    "tipo": "0x4cb6e48",
+    "Ponteiro": 156,
+    "Salario": 32,
+    "InicioDia": 68,
+    "InicioAno": 70,
+    "FimDia": 72,
+    "FimAno": 74
+  },
+  "moral": {
+    "Moral": -40
+  },
+  "lesao": {
+    "Ponteiro": -412,
+    "Inicio": 32,
+    "Dias": 40
+  }
+}

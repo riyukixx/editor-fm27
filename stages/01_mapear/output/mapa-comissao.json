@@ -1,0 +1,35 @@
+{
+ "build": "gp-6b1bd38e-411553240",
+ "tipo_comissao": "0x4f49ea8",
+ "distancia": 12,
+ "habilidade": {
+  "CA": -50,
+  "PA": -48
+ },
+ "cem": {
+  "GoalkeepingCoaching": -225,
+  "JudgingPlayerAbility": -224,
+  "JudgingPlayerPotential": -223,
+  "PeopleManagement": -222,
+  "Motivating": -221,
+  "Physiotherapy": -220,
+  "TacticalKnowledge": -219,
+  "Attacking": -218,
+  "Defending": -217,
+  "CoachingFitness": -216,
+  "Possession": -215,
+  "Technical": -214,
+  "Tactical": -213,
+  "AnalysingData": -208,
+  "SportsScience": -205,
+  "Negotiating": -203,
+  "JudgingStaffAbility": -202,
+  "SetPieces": -201,
+  "Determination": -239
+ },
+ "vinte": {
+  "Authority": -248,
+  "WorkingWithYoungster": -240,
+  "Adaptability": 100
+ }
+}

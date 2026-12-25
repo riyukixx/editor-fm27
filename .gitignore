@@ -1,0 +1,5 @@
+.build/
+stages/02_implementar/output/
+stages/04_empacotar/output/
+__pycache__/
+*.zip

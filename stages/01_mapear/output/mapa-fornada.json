@@ -1,0 +1,19 @@
+{
+ "build": "gp-6b1bd38e-411553240",
+ "tipo": "0x4cf4508",
+ "tamanho": 272,
+ "do_uid": 332,
+ "fim_dos_atributos": 77,
+ "nascimento": 240,
+ "altura": 244,
+ "uid": 248,
+ "ca": 254,
+ "pa": 256,
+ "time": 112,
+ "nacao": 176,
+ "cidade": 192,
+ "primeiro": 200,
+ "sobrenome": 208,
+ "conhecido": 216,
+ "nome_do_lugar": 24
+}
