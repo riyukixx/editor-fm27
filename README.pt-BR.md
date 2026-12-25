@@ -76,6 +76,9 @@ O app e o mod não mandam nada para a internet: conversam só entre si, dentro d
 
 O código está todo aqui, e a cada mudança o GitHub monta o app a partir dele e roda os testes, na aba Actions.
 
+## Apoie
+O editor é grátis e vai continuar grátis. Se ele te ajudou, você pode me pagar um café em https://ko-fi.com/riyukixx. É opcional e não libera nada a mais.
+
 ## Para quem quer mexer no código
 O mod fica em `mod`, o app em `app` e os scripts em `_tools`. Os textos em inglês estão em `app/tela/ingles.js`. Compila com o csc.exe que já vem no Windows, com o FM e o BepInEx instalados:
 

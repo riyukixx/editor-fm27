@@ -76,6 +76,9 @@ The app and the mod don't send anything to the internet: they only talk to each 
 
 All the code is here, and GitHub builds the app from it and runs the tests after every change, in the Actions tab.
 
+## Support
+The editor is free and will stay free. If it helped you, you can buy me a coffee at https://ko-fi.com/riyukixx. It's optional and doesn't unlock anything.
+
 ## If you want to work on the code
 The mod is in `mod`, the app in `app` and the scripts in `_tools`. The code comments are in Portuguese; the English texts are in `app/tela/ingles.js`. It compiles with the csc.exe that comes with Windows, with FM and BepInEx installed:
 
