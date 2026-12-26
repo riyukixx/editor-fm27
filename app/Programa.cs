@@ -9,7 +9,7 @@ using System.Windows.Forms;
 
 [assembly: System.Reflection.AssemblyTitle("Editor FM27")]
 [assembly: System.Reflection.AssemblyProduct("Editor FM27")]
-[assembly: System.Reflection.AssemblyVersion("0.9.4.0")]
+[assembly: System.Reflection.AssemblyVersion("0.9.5.0")]
 
 namespace EditorInGame
 {

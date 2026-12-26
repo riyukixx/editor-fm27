@@ -1,6 +1,6 @@
 'use strict';
 // O menu, a leitura do jogo e a vigia da ligacao com o FM. Vem por ultimo: usa tudo dos outros arquivos.
-const MENU = [['inicio', 'Início'], ['jogadores', 'Jogadores'], ['elenco', 'Elenco'], ['onze', 'Escalação'], ['buscar', 'Buscar'], ['comparar', 'Comparar'], ['treino', 'Treino'], ['fornada', 'Base'], ['clube', 'Clube'], ['analise', 'Análise'], ['historico', 'Histórico'], ['conexao', 'Conexão']];
+const MENU = [['inicio', 'Início'], ['jogadores', 'Jogadores'], ['elenco', 'Elenco'], ['onze', 'Escalação'], ['buscar', 'Buscar'], ['comparar', 'Comparar'], ['treino', 'Treino'], ['fornada', 'Base'], ['clube', 'Clube'], ['analise', 'Análise'], ['album', 'Álbum'], ['historico', 'Histórico'], ['conexao', 'Conexão']];
 let lendo = false, ligado = false, problema = '', versoes = {}, desenhado = '';
 
 /** O menu e o quadro de ligacao, sem mexer no meio da tela. redesenhar: refaz tambem a tela de quem ainda nao leu o jogo. */

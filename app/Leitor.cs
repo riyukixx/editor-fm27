@@ -12,6 +12,9 @@ namespace EditorInGame
     internal class Retrato
     {
         public string Save = "", Dia = "", Hora = "";
+        /// A temporada como o jogo escreve ("2035/36"), e o UID do time do usuario.
+        public string Temporada = "";
+        public uint Uid;
         public DateTime? Hoje;
         public int Faltam;
         /// O dinheiro na moeda escolhida no FM: quanto vale uma libra, e como o jogo escreve 50 libras.
@@ -68,12 +71,15 @@ namespace EditorInGame
         public static Retrato Ler(Canal canal, Func<string> preparar, Func<uint, Dictionary<string, int>> posicoes)
         {
             var r = new Retrato();
-            var perguntas = new List<string> { TimesDoClube + "|Name,UniqueId", DoTime("UniqueId"), ItensDoElenco + "|UniqueId", Jogo + "GameName", Jogo + "CurrentGameDate", Processando, Salvando };
+            var perguntas = new List<string> { TimesDoClube + "|Name,UniqueId", DoTime("UniqueId"), ItensDoElenco + "|UniqueId", DoTime(Temporada), Jogo + "GameName", Jogo + "CurrentGameDate", Processando, Salvando };
             foreach (string s in Analise.DoTime) perguntas.Add(DoTime(s));
             Dictionary<string, string> geral = canal.Perguntar(perguntas);
             ConferirParado(geral);
             foreach (string s in Analise.DoTime) r.Time[s] = Pega(geral, DoTime(s));
             r.Save = Entre(Pega(geral, Jogo + "GameName"), '"');
+            long meu;
+            r.Temporada = Pega(geral, DoTime(Temporada));
+            r.Uid = long.TryParse(Pega(geral, DoTime("UniqueId")), out meu) ? unchecked((uint)meu) : 0;
             r.Hoje = Conferencia.Dia(Pega(geral, Jogo + "CurrentGameDate"));
             r.Dia = r.Hoje.HasValue ? r.Hoje.Value.ToString("dd'/'MM'/'yyyy", CultureInfo.InvariantCulture) : "";
             r.Hora = DateTime.Now.ToString("HH:mm", CultureInfo.InvariantCulture);
@@ -199,7 +205,9 @@ namespace EditorInGame
             return f;
         }
 
-        private const string Processando = Jogo + "GameProcessing", Salvando = Jogo + "GameSaving";
+        private const string Processando = Jogo + "GameProcessing", Salvando = Jogo + "GameSaving", Temporada = "Division/SeasonName";
+        /// O que perguntar junto para ConferirParado.
+        public static readonly string[] Parado = { Processando, Salvando };
 
         /// Com os dias passando, cada numero viria de um momento diferente.
         public static void ConferirParado(Dictionary<string, string> respostas)

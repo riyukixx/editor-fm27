@@ -1,4 +1,4 @@
-// Os nomes de tudo que da para ver e editar: no mapa, no jogo e na tela. O F9 e o app usam as mesmas tabelas.
+// Os nomes de tudo que da para ver e editar: no mapa, no jogo e na tela. O mod e o app usam as mesmas tabelas.
 namespace EditorInGame
 {
     internal static class Rotulos

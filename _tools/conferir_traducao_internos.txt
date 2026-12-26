@@ -412,3 +412,16 @@ yyyy-MM-dd HH:mm
 yyyy-MM-dd HH:mm:ss
 yyyy-MM-dd HH'h'mm'm'ss
 Fouls
+capa toda{}
+selinho meio
+vaga vaziinha
+grade doano
+nums toda
+/JobHistory|ManagerHistoryYear,ManagerHistoryPosition,ManagerHistoryTrophies,ManagerHistoryTeam/UniqueId,ManagerHistoryTeam/Club,ManagerHistoryTeam/Club/Name,ManagerHistoryLeague/Name
+/CareerStatsPerSeason|SeasonYearLong,Team/UniqueId,Appearances,Goals,Assists,CleanSheets,PlayerOfTheMatchAwards,SeasonStatLeagueOnly/AverageRating,Fee
+/HistoryHonours/HistoryHonoursList|Competition/Name,Competition/UniqueId,Winners/Years
+Icons|Person,Person/UniqueId
+Legends|Person,Person/UniqueId
+FavouredPersonel|Person,Person/UniqueId
+Person
+Fee

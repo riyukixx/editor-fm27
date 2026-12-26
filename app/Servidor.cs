@@ -18,7 +18,7 @@ namespace EditorInGame
         /// Quando a janela pediu alguma coisa pela ultima vez.
         public DateTime UltimoPedido = DateTime.UtcNow;
 
-        private readonly HttpListener ouvinte = new HttpListener();
+        private readonly HttpListener ouvinte;
         private readonly Canal canal;
         private readonly IMemoria memoria;
         private readonly Procura procura;
@@ -30,12 +30,13 @@ namespace EditorInGame
         private readonly Fotos fotos;
         private readonly Preferencias preferencias;
         private readonly Evolucao evolucao;
+        private readonly Album album;
         private readonly Copias copias;
         private readonly Refazer refazer;
         private readonly object lendo = new object();
         private Retrato retrato;
 
-        /// pasta: onde ficam os arquivos do app (favoritos, preferencias e a evolucao do elenco).
+        /// pasta: onde ficam os arquivos do app (favoritos, preferencias, a evolucao do elenco e o album da carreira).
         public Servidor(Canal canal, IMemoria memoria, string pasta, Fotos fotos, Copias copias, Refazer refazer)
         {
             this.fotos = fotos;
@@ -44,6 +45,7 @@ namespace EditorInGame
             favoritos = new Favoritos(Path.Combine(pasta, "favoritos.json"));
             preferencias = new Preferencias(Path.Combine(pasta, "preferencias.json"));
             evolucao = new Evolucao(Path.Combine(pasta, "evolucao"));
+            album = new Album(Path.Combine(pasta, "album"));
             this.canal = canal;
             this.memoria = memoria;
             vistos = new Vistos(canal);
@@ -56,17 +58,23 @@ namespace EditorInGame
             using (var sorteio = new System.Security.Cryptography.RNGCryptoServiceProvider()) sorteio.GetBytes(b);
             Chave = BitConverter.ToString(b).Replace("-", "").ToLowerInvariant();
             var porta = new Random();
-            for (int vez = 0; ; vez++)
-            {
-                Endereco = "http://localhost:" + porta.Next(49200, 65000).ToString(CultureInfo.InvariantCulture) + "/";
-                ouvinte.Prefixes.Clear();
-                ouvinte.Prefixes.Add(Endereco);
-                try { ouvinte.Start(); break; }
-                catch (HttpListenerException) { if (vez == 20) throw; } // porta em uso
-            }
+            ouvinte = Ouvir(delegate { return porta.Next(49200, 65000); }, out Endereco);
             var t = new Thread(Atender);
             t.IsBackground = true;
             t.Start();
+        }
+
+        /// Um ouvinte na primeira porta livre. Cada tentativa usa um novo: o que nao conseguiu comecar fica fechado e nao serve mais.
+        public static HttpListener Ouvir(Func<int> porta, out string endereco)
+        {
+            for (int vez = 0; ; vez++)
+            {
+                endereco = "http://localhost:" + porta().ToString(CultureInfo.InvariantCulture) + "/";
+                var o = new HttpListener();
+                o.Prefixes.Add(endereco);
+                try { o.Start(); return o; }
+                catch (HttpListenerException) { if (vez == 20) throw; } // porta em uso
+            }
         }
 
         public void Parar() { refazer.Parar(); ouvinte.Close(); }
@@ -127,6 +135,7 @@ namespace EditorInGame
             if (caminho == "/api/parar") return refazer.Parar();
             if (caminho == "/api/voltar") return copias.Voltar(q["arquivo"] as string);
             if (caminho == "/api/preferencias") { preferencias.Mudar(q); return preferencias.Todas(); }
+            if (caminho == "/api/album") { Retrato de = retrato; return de == null ? null : album.Mudar(de.Save, q); }
             if (caminho == "/api/favorito")
             {
                 Retrato r = retrato;
@@ -157,6 +166,7 @@ namespace EditorInGame
                     vistos.Zerar();
                     retrato = Leitor.Ler(canal, delegate { return memoria.Preparar(build); }, memoria.Valores);
                     evolucao.Anotar(retrato);
+                    album.Anotar(retrato);
                     return Tudo(retrato);
                 }
             if (caminho == "/api/foto") return new Dictionary<string, object> { { "foto", fotos.De(uint.Parse(q["uid"], CultureInfo.InvariantCulture), q["pequena"] == "1") } };
@@ -184,6 +194,7 @@ namespace EditorInGame
                 case "/api/treino": return q["parte"] == "semanas" ? treinos.DasSemanas() : q["parte"] == "tatica" ? treinos.DaTatica() : treinos.Individual(r);
                 case "/api/fornada": return fornadas.Proxima(r);
                 case "/api/evolucao": return evolucao.De(r);
+                case "/api/album": return album.Montar(canal, r, memoria);
                 case "/api/historico": return Historico.Montar(memoria.Registro(Historico.Maximo));
                 case "/api/editar": return edicao.Abrir(q["tipo"], id, uint.Parse(q["uid"], CultureInfo.InvariantCulture));
             }

@@ -1,5 +1,5 @@
 // As travas da edicao pelo app: o que perguntar ao jogo, se a memoria bate com a resposta, e o que nao pode ser gravado.
-// Sao as mesmas travas das telas do F9. Nao usa nada do jogo nem do Unity: _tools\TesteConferencia.cs testa.
+// Nao usa nada do jogo nem do Unity: _tools\TesteConferencia.cs testa.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -7,7 +7,7 @@ using System.Text.RegularExpressions;
 
 namespace EditorInGame
 {
-    /// O que ja foi editado desde que o jogo abriu, pelo F9 ou pelo app. Serve para desfazer, e para aceitar que o jogo ainda
+    /// O que ja foi editado desde que o jogo abriu, pela janela do jogo ou pelo app. Serve para desfazer, e para aceitar que o jogo ainda
     /// mostre o valor de antes ate o dia passar.
     internal static class Guardado
     {

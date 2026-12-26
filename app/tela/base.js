@@ -68,6 +68,7 @@ const TRACOS = {
   fornada: 'M12 21V11M12 11c0-4-3-6-7-6 0 4 3 6 7 6M12 14c0-4 3-6 7-6 0 4-3 6-7 6',
   treino: 'M3 9v6M6 6.500v11M18 6.500v11M21 9v6M6 12h12',
   onze: 'M4 4h16v16H4zM4 12h16M12 9a3 3 0 110 6 3 3 0 010-6',
+  album: 'M8 4h8v6a4 4 0 01-8 0zM8 6H4c0 3 1.500 5 4 5M16 6h4c0 3-1.500 5-4 5M12 14v4M8 20h8',
   alvo: 'M12 4a8 8 0 110 16 8 8 0 010-16M12 8.500a3.500 3.500 0 110 7 3.500 3.500 0 010-7'
 };
 const icone = (n, classe = 'ic') => el('svg', { class: classe, viewBox: '0 0 24 24', 'aria-hidden': 'true' }, el('path', { d: TRACOS[n] }));

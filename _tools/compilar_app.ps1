@@ -12,7 +12,7 @@ try { if (Test-Path $exe) { Remove-Item $exe } } catch { Write-Output 'Feche o a
 
 $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 $fontes = @('Memoria', 'Mercado', 'Contrato', 'Transferencia', 'Fornada', 'Busca', 'Analise', 'Mapas', 'ContaCA', 'Rotulos', 'Conferencia', 'Reforcos', 'Duelo', 'Copia' | ForEach-Object { Join-Path $raiz "mod\$_.cs" })
-$fontes += 'Canal', 'Leitor', 'Paineis', 'Elenco', 'Guardados', 'Copias', 'Refazer', 'Vistos', 'Procura', 'Edicao', 'Treinos', 'Fornadas', 'Fotos', 'Servidor' | ForEach-Object { Join-Path $raiz "app\$_.cs" }
+$fontes += 'Canal', 'Leitor', 'Paineis', 'Elenco', 'Guardados', 'Album', 'Copias', 'Refazer', 'Vistos', 'Procura', 'Edicao', 'Treinos', 'Fornadas', 'Fotos', 'Servidor' | ForEach-Object { Join-Path $raiz "app\$_.cs" }
 $opcoes = @('/nologo', '/unsafe+', '/optimize+', '/nowarn:649', '/codepage:65001', '/platform:x64', '/r:System.Web.Extensions.dll', '/r:System.Windows.Forms.dll', '/r:System.Core.dll')
 $opcoes += Get-ChildItem (Join-Path $raiz 'app\tela') -File | ForEach-Object { "/resource:$($_.FullName),$($_.Name)" }
 $texto = @(& $csc $opcoes /target:winexe "/win32icon:$(Join-Path $raiz 'app\icone.ico')" "/out:$exe" $fontes (Join-Path $raiz 'app\Programa.cs'))

@@ -1,4 +1,4 @@
-// Carrega os mapas instalados junto do mod e abre a memoria com eles. Usado pelo F9, pela ponte e pelo app.
+// Carrega os mapas instalados junto do mod e abre a memoria com eles. Usado pela ponte e pelo app.
 // Cada mapa so vale para a versao do FM em que foi aprovado; os outros ficam de fora.
 using System.Collections.Generic;
 using System.IO;

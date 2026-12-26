@@ -27,6 +27,9 @@ function distribuir(vagas, gente, nota) {
   return r;
 }
 
+/** As linhas do gramado, tambem para o album. */
+const riscasDoCampo = () => el('svg', { viewBox: '0 0 172 120', 'aria-hidden': 'true', preserveAspectRatio: 'none' }, el('path', { d: 'M86 0v120M0 34h24v52H0M172 34h-24v52h24M0 50h8v20H0M172 50h-8v20h8' }), el('circle', { cx: 86, cy: 60, r: 15 }));
+
 const formacaoDoJogo = () => { const n = dados.time.formacao.split(' ')[0]; return FORMACOES[n] ? n : ''; };
 
 /** Os titulares e os reservas: [{ z, i, k, q, titular, reserva }], cada um { l, nota, funcao, improvisado } ou null. */
@@ -59,7 +62,7 @@ telas.onze = () => {
   return { classe: 'onze', topo, corpo: [
     el('div', { class: 'filtrao toda' }, el('div', { class: 'filtros' }, suave('Formação'), formacao), el('label', { class: 'filtros so' }, comLesao, 'Contar com os lesionados'), el('div', { class: 'filtros' }, suave('Encaixe médio'), el('b', {}, numero(media, 1) + ' de 20')),
       deFora.length ? el('div', { class: 'filtros' }, suave('De fora'), deFora.map(l => chip([l.nome, ' ×'], () => { o.fora.delete(l.uid); mostrar(); }, { class: 'chip menor', title: 'Voltar a contar com ele' }))) : null),
-    el('div', { class: 'pilha' }, el('div', { class: 'gramado' }, el('svg', { viewBox: '0 0 172 120', 'aria-hidden': 'true', preserveAspectRatio: 'none' }, el('path', { d: 'M86 0v120M0 34h24v52H0M172 34h-24v52h24M0 50h8v20H0M172 50h-8v20h8' }), el('circle', { cx: 86, cy: 60, r: 15 })), vagas.map(noCampo)),
+    el('div', { class: 'pilha' }, el('div', { class: 'gramado' }, riscasDoCampo(), vagas.map(noCampo)),
       secao('Onde reforçar primeiro', el('div', { class: 'tresfracos' }, tres.map(v => el('div', { class: 'fraco' }, el('b', {}, nomeDaPosicao(v.i)), el('p', {}, v.titular ? v.titular.l.nome + (v.titular.improvisado ? ', improvisado,' : '') + ' tem ' + numero(v.titular.nota, 1) + ' de encaixe; ' : 'Ninguém para o lugar; ', v.reserva ? 'o reserva, ' + numero(v.reserva.nota, 1) + '.' : 'sem reserva.'), chip('Buscar reforço', () => buscarPosicao([v.z]), { class: 'chip menor' })))))),
     el('div', { class: 'pilha' }, secao('Titulares', vagas.map(v => pessoa(v, v.titular))), secao('Reservas', vagas.map(v => pessoa(v, v.reserva))),
       aviso('Encaixe: a média dos atributos que a posição pede, de 0 a 20; os essenciais contam em dobro. Quem não é da posição perde pontos. O app não sabe de suspensão nem de entrosamento: tire no × quem não pode jogar.'))] };

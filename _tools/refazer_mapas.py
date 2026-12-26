@@ -98,7 +98,7 @@ def elenco():
 
 
 def amostra(build, trabalho):
-    """O mesmo que o F10 do mod: os atributos do clube inteiro e o pedaco de memoria em volta de cada um."""
+    """Os atributos do clube inteiro e o pedaco de memoria em volta de cada um."""
     pasta = trabalho / "amostra"
     pasta.mkdir(parents=True, exist_ok=True)
     pessoas = {}

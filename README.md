@@ -14,6 +14,7 @@ Made for your own saves, outside online mode. It is a fan project, not affiliate
 - Training: focus, intensity, position and the week's sessions.
 - Youth: the youngsters of the next intake before they arrive.
 - Analysis: team and player stats, comparison, search, similar players and lineup.
+- Career album: every season with its best team, standouts, trophies and your own memory, plus career records.
 - Legit mode: hides CA, PA and hidden attributes if you don't want to see them.
 
 ## What you need

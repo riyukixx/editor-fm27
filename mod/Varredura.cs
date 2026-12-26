@@ -1,5 +1,5 @@
 // Procura os UIDs na memoria do jogo e grava os bytes em volta. SOMENTE LEITURA: o processo e
-// aberto sem permissao de escrita. Serve ao mod (outra thread) e ao _tools\Coletar.cs (de fora).
+// aberto sem permissao de escrita. Serve ao _tools\Coletar.cs.
 //
 // Um UID aparece centenas de vezes em listas da interface. Por isso os trechos com um ponteiro
 // para game_plugin.dll logo antes (objetos C++ do banco) tem cota propria, e os demais sao

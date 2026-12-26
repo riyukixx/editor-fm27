@@ -50,16 +50,19 @@ $lista += 'Il2Cppmscorlib', 'UnityEngine.IMGUIModule', 'Unity.InputSystem', 'SI.
     ForEach-Object { Join-Path $interop "$_.dll" }
 $lista += $copias
 
-$opcoes = @('/nologo', '/nostdlib+', '/unsafe+', '/optimize+', '/nowarn:1701,1702', '/codepage:65001', '/target:library', "/out:`"$dll`"")
+$opcoes = @('/nologo', '/nostdlib+', '/unsafe+', '/optimize+', '/nowarn:1701,1702', '/codepage:65001', '/target:library')
 $opcoes += $lista | ForEach-Object { "/r:`"$_`"" }
-$opcoes += Get-ChildItem (Join-Path $raiz 'mod') -Filter *.cs | ForEach-Object { "`"$($_.FullName)`"" }
-$rsp = Join-Path $refs 'compilar.rsp'
-[IO.File]::WriteAllLines($rsp, [string[]]$opcoes, (New-Object Text.UTF8Encoding $true))
+# A Varredura.cs e so do coletor externo, mais abaixo.
+$fontes = Get-ChildItem (Join-Path $raiz 'mod') -Filter *.cs | Where-Object { $_.Name -ne 'Varredura.cs' }
 
 $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
-$texto = @(& $csc /noconfig "@$rsp")
-$codigo = $LASTEXITCODE
-# Coletor externo: usa a mesma Varredura.cs do mod, como programa comum do Windows.
+$texto = @()
+$codigo = 0
+$rsp = Join-Path $refs 'compilar.rsp'
+[IO.File]::WriteAllLines($rsp, [string[]]($opcoes + "/out:`"$dll`"" + ($fontes | ForEach-Object { "`"$($_.FullName)`"" })), (New-Object Text.UTF8Encoding $true))
+$texto += & $csc /noconfig "@$rsp"
+if ($LASTEXITCODE -ne 0) { $codigo = 1 }
+# Coletor externo: um programa comum do Windows.
 $texto += & $csc /nologo /unsafe+ /optimize+ /platform:x64 "/out:$(Join-Path $refs 'Coletar.exe')" (Join-Path $raiz 'mod\Varredura.cs') (Join-Path $PSScriptRoot 'Coletar.cs')
 if ($LASTEXITCODE -ne 0) { $codigo = 1 }
 $texto += & $csc /nologo /unsafe+ /optimize+ /nowarn:649 /codepage:65001 /platform:x64 "/out:$(Join-Path $refs 'Despejar.exe')" (Join-Path $raiz 'mod\Memoria.cs') (Join-Path $raiz 'mod\Mercado.cs') (Join-Path $raiz 'mod\Transferencia.cs') (Join-Path $raiz 'mod\Fornada.cs') (Join-Path $raiz 'mod\Busca.cs') (Join-Path $PSScriptRoot 'Despejar.cs')
@@ -107,6 +110,6 @@ if ($codigo -eq 0) {
     if ($LASTEXITCODE -ne 0) { $codigo = 1 }
 }
 $texto | Write-Output
-if ($codigo -eq 0 -and (Test-Path $dll)) { Write-Check 'pass'; Write-Output "OK: $dll"; exit 0 }
+if ($codigo -eq 0 -and (Test-Path $dll)) { Write-Check 'pass'; Write-Output "OK: $saida"; exit 0 }
 Write-Check "fail: erro de compilacao ou de teste`r`n`r`n$($texto -join "`r`n")"
 exit 1

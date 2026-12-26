@@ -203,8 +203,8 @@ namespace EditorInGame
         {
             return Ponte.NoJogo(new List<string>(), delegate
             {
-                var s = new StringBuilder("info:cambio\t" + Editor.Cambio().ToString("R", CultureInfo.InvariantCulture) + "\n");
-                for (int i = 1; i < p.Length; i++) s.Append("moeda:" + p[i] + "\t" + Editor.EmDinheiro(double.Parse(p[i], CultureInfo.InvariantCulture)) + "\n");
+                var s = new StringBuilder("info:cambio\t" + NaMoeda.Cambio().ToString("R", CultureInfo.InvariantCulture) + "\n");
+                for (int i = 1; i < p.Length; i++) s.Append("moeda:" + p[i] + "\t" + NaMoeda.EmDinheiro(double.Parse(p[i], CultureInfo.InvariantCulture)) + "\n");
                 return s.ToString();
             });
         }
@@ -473,7 +473,7 @@ namespace EditorInGame
                 long meu, dele1;
                 bool daqui = doElenco && Conferencia.Numero(R(Jogo + OTime + "/Club/UniqueId"), out meu) && Conferencia.Numero(Dele(Conferencia.ClubeDoContrato), out dele1) && meu == dele1;
                 int fixos = detalhes == null ? -1 : Conferencia.BonusFixos(mapas.Contrato, detalhes);
-                foreach (KeyValuePair<string, string> b in Conferencia.Mercado(mercado, valor, daqui, fixos, Dele, delegate(string c, int agora) { return Guardado.Possiveis(Guardado.Contrato, Uid, c, agora); }, Editor.EmDinheiro)) Bloquear(b.Key, b.Value);
+                foreach (KeyValuePair<string, string> b in Conferencia.Mercado(mercado, valor, daqui, fixos, Dele, delegate(string c, int agora) { return Guardado.Possiveis(Guardado.Contrato, Uid, c, agora); }, NaMoeda.EmDinheiro)) Bloquear(b.Key, b.Value);
                 if (daqui) infos["daqui"] = "1";
                 for (int i = 0; fixos >= 0 && i < Conferencia.QuantosPremios(mercado); i++) infos["premio" + i] = Info(P(Conferencia.Premios) + "#" + (fixos + i) + "/AddOnNameString");
             }

@@ -14,6 +14,7 @@ Feito para saves próprios, fora do modo online. É um projeto de fã, sem liga�
 - Treino: foco, intensidade, posição e as sessões da semana.
 - Base: os garotos da próxima fornada antes de eles chegarem.
 - Análise: estatísticas do time e dos jogadores, comparação, busca, jogadores parecidos e escalação.
+- Álbum da carreira: cada temporada com o melhor time, os destaques, os títulos e a sua lembrança, mais os recordes da carreira.
 - Modo legit: esconde CA, PA e ocultos para quem não quer ver.
 
 ## O que precisa ter
