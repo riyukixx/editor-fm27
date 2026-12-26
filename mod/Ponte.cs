@@ -45,6 +45,8 @@ namespace EditorInGame
             public Il2CppSystem.Object Objeto;
             public Bindings.Key Raiz;
             public bool Ligado, Respondeu, DoTreino;
+            /// So em "clube:12@2034@5/...": o ano em que a temporada comeca e o numero do time, que o jogo procura nos vizinhos. -1 se nao vieram.
+            public int Ano = -1, Time = -1;
         }
 
         // A unica coisa que as duas threads dividem.
@@ -185,9 +187,15 @@ namespace EditorInGame
                 string nome = risco > 0 ? linha.Substring(0, risco) : linha;
                 Il2CppSystem.Object objeto;
                 bool doTreino = Treino.Eh(linha);
-                try { objeto = doTreino ? Treino.Objeto(nome.Substring(0, barra), deQuem) : Perguntas.Objeto(nome.Substring(0, barra)); }
+                string[] quem = nome.Substring(0, barra).Split('@');
+                int ano = -1, time = -1;
+                try
+                {
+                    if (!doTreino && quem.Length == 3) { ano = int.Parse(quem[1], CultureInfo.InvariantCulture); time = int.Parse(quem[2], CultureInfo.InvariantCulture); }
+                    objeto = doTreino ? Treino.Objeto(nome.Substring(0, barra), deQuem) : Perguntas.Objeto(ano < 0 ? nome.Substring(0, barra) : quem[0]);
+                }
                 catch (Exception) { continue; }
-                itens.Add(new Item { Nome = nome, Sub = nome.Substring(barra + 1), Itens = risco > 0 ? linha.Substring(risco + 1) : null, Objeto = objeto, DoTreino = doTreino });
+                itens.Add(new Item { Nome = nome, Sub = nome.Substring(barra + 1), Itens = risco > 0 ? linha.Substring(risco + 1) : null, Objeto = objeto, DoTreino = doTreino, Ano = ano, Time = time });
             }
             Rodada(itens);
         }
@@ -209,6 +217,14 @@ namespace EditorInGame
                 Item i = itens[ligados];
                 i.Sub = i.Sub.Replace('/', Bindings.Separator);
                 i.Caminho = i.DoTreino ? Treino.Lugar(dados, i.Nome.Substring(0, i.Nome.IndexOf('/')), deQuem, ligados, vizinhos) : "editoringame_app" + rodada.ToString(CultureInfo.InvariantCulture) + "_" + ligados.ToString(CultureInfo.InvariantCulture);
+                if (i.Ano >= 0)
+                {
+                    vizinhos.Add(Ligacao.Pendurar(dados, i.Caminho, Treino.Caixa(0)));
+                    i.Caminho += Bindings.Separator;
+                    vizinhos.Add(Ligacao.Pendurar(dados, i.Caminho + "year", Treino.Caixa(i.Ano)));
+                    vizinhos.Add(Ligacao.Pendurar(dados, i.Caminho + "team", new FM.UI.TeamReference(i.Time)));
+                    i.Caminho += "eu";
+                }
                 i.Raiz = Ligacao.Pendurar(dados, i.Caminho, i.Objeto);
                 i.Ligado = true;
                 Ligacao.Ligar(dados, this, i.Caminho, i.Sub);
@@ -265,7 +281,7 @@ namespace EditorInGame
                     Escrever(nome, Ligacao.Referencia(lista[k]) ?? Ligacao.Limpar(lista[k].AsString() ?? ""));
                     if (i.Itens == null) continue;
                     foreach (string s in i.Itens.Split(','))
-                        if (novos.Count < Maximo) novos.Add(new Item { Nome = nome + "/" + s, Sub = s, Objeto = lista[k].Get() });
+                        if (novos.Count < Maximo) novos.Add(new Item { Nome = nome + "/" + s, Sub = s, Objeto = lista[k].Get(), Ano = i.Ano, Time = i.Time });
                 }
             }
             if (novos.Count > 0) { Soltar(); Rodada(novos); return; }

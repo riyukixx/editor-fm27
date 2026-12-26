@@ -3,6 +3,7 @@
 //   clube:182/OverallBalance   pessoa:10/Name   time:5/Club/UniqueId   jogo/GameProcessing
 //   estadio:12/Name
 //   lista:clube  (tambem pessoa, time, jogo, estadio, relatorio, proscontras, procontra): nomes das propriedades
+//   contexto:1847605553  o que o jogo procura nos vizinhos para responder uma propriedade do clube, do time ou da pessoa
 //   pessoa:10/LoanReportComments|Name,Text   quando a resposta e uma lista, pede estas propriedades de cada item
 // As respostas saem em respostas.txt depois de alguns segundos.
 using System;
@@ -72,6 +73,7 @@ namespace EditorInGame
                 string linha = bruta.Trim();
                 if (linha.Length == 0 || novas.Count >= Maximo) continue;
                 if (linha.StartsWith("lista:", StringComparison.Ordinal)) { Listar(linha.Substring(6)); continue; }
+                if (linha.StartsWith("contexto:", StringComparison.Ordinal)) { Contexto(uint.Parse(linha.Substring(9), CultureInfo.InvariantCulture)); continue; }
                 var p = new Pergunta { Linha = linha };
                 novas.Add(p);
                 try
@@ -99,6 +101,16 @@ namespace EditorInGame
             if (s[0] == "estadio") return new StadiumReference(i);
             if (s[0] == "jogo") return GameReference.GetInstance();
             throw new ArgumentException("objeto desconhecido: " + s[0]);
+        }
+
+        private void Contexto(uint id)
+        {
+            var c = new Il2CppSystem.Collections.Generic.List<ContextID>();
+            new ClubReference(0).GetContexts(id, c);
+            new TeamReference(0).GetContexts(id, c);
+            new PersonReference(0).GetContexts(id, c);
+            saida.AppendLine("# contexto " + id + ": " + c.Count);
+            for (int i = 0; i < c.Count; i++) saida.AppendLine(c[i].ToString());
         }
 
         private void Listar(string nome)

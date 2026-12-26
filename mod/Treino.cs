@@ -132,7 +132,7 @@ namespace EditorInGame
             return new GameDate(new Il2CppSystem.DateTime(d.Year, d.Month, d.Day));
         }
 
-        private static Il2CppSystem.Object Caixa(int n) { return DynamicNumber.Create<int>(n).BoxIl2CppObject(); }
+        internal static Il2CppSystem.Object Caixa(int n) { return DynamicNumber.Create<int>(n).BoxIl2CppObject(); }
 
         private static TypedValue Inteiro(int n) { return TypedValue.CreateFromBoxed(Caixa(n)); }
 

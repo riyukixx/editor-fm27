@@ -34,9 +34,15 @@ function destaquesDa(p) {
     ['Paredão', muro, x => s(x.semSofrer, 'jogo sem sofrer gol', 'jogos sem sofrer gol')], ['Revelação', novo, x => x.idade + ' anos, nota ' + numero(x.nota, 2)], ['Contratação do ano', contratado, x => quantoCustou(x) + ', nota ' + numero(x.nota, 2)]].filter(d => d[1]).map(([t, x, f]) => [t, x, f(x)]);
 }
 
-/** Os 11 da temporada, pela nota: [{ z, i, k, q, x, improvisado }], com x null onde nao ha ninguem. */
+/** Os 11 da temporada: [{ z, i, k, q, x, improvisado }], com x null onde nao ha ninguem. Os que o jogo guardou, sem formacao; se nao ha, os da nota. */
 function timeDaTemporada(p) {
-  const formacao = FORMACOES[p.formacao] ? p.formacao : formacaoDoJogo() || '4-2-3-1', siglas = T().siglas.map(x => x[0]), m = maisJogos(p);
+  const siglas = T().siglas.map(x => x[0]);
+  if (p.onze.length) {
+    const vagas = p.onze.map(v => ({ z: siglas[v.pos], i: v.pos, lado: v.lado, x: p.j.find(x => x.uid === v.uid) || null })).sort((a, b) => a.lado - b.lado);
+    for (const v of vagas) { const iguais = vagas.filter(o => o.z === v.z); v.q = iguais.length; v.k = iguais.indexOf(v); }
+    return { formacao: '', vagas };
+  }
+  const formacao = FORMACOES[p.formacao] ? p.formacao : formacaoDoJogo() || '4-2-3-1', m = maisJogos(p);
   const vagas = Object.entries(FORMACOES[formacao]).flatMap(([z, q]) => Array.from({ length: q }, (_, k) => ({ z, i: siglas.indexOf(z), k, q })));
   const nota = (x, v) => {
     // Quem jogou pouco so entra se nao houver outro.
@@ -97,22 +103,22 @@ function paginaDoAlbum(p) {
   const capa = el('div', { class: 'capa toda' + (p.titulos.length ? ' ouro' : '') }, el('b', { class: 'ano' }, p.ano), el('div', {}, el('b', {}, p.clube), suave(colocacao(p))),
     el('div', { class: 'tacas' }, p.aberta ? el('b', { class: 'selinho meio' }, 'Em andamento') : null, p.titulos.map(taca)));
   if (!p.j.length && p.aberta) return [capa, el('section', { class: 'toda' }, el('h2', {}, 'A temporada ainda não começou'), aviso('O time e os destaques aparecem depois do primeiro jogo que não seja amistoso.')), lembranca(p)];
-  if (!p.j.length) return [capa, el('section', { class: 'toda' }, el('h2', {}, 'Ninguém desta temporada ainda está no clube'), aviso('O jogo só conta o passado de quem o app sabe procurar. Chame pelo nome quem jogou com você nesta época.'), el('div', { class: 'chips' }, chip('Chamar quem já saiu', chamarQuemSaiu))), lembranca(p)];
-  const t = timeDaTemporada(p), vazias = t.vagas.filter(v => !v.x).length, doHistorico = p.j.filter(x => x.liga).length;
+  if (!p.j.length) return [capa, el('section', { class: 'toda' }, el('h2', {}, 'Ninguém desta temporada ainda está no clube'), aviso('O jogo guarda os 18 principais de cada temporada, mas não guardou os desta. Chame pelo nome quem jogou com você nesta época.'), el('div', { class: 'chips' }, chip('Chamar quem já saiu', chamarQuemSaiu))), lembranca(p)];
+  const t = timeDaTemporada(p), vazias = t.vagas.filter(v => !v.x).length, doHistorico = p.j.filter(x => x.liga && !x.tudo).length, quaseTudo = p.j.filter(x => x.tudo).length;
   const sobrenome = n => { const w = n.split(',')[0].split(' '); return w.length > 1 ? w.slice(1).join(' ') : w[0]; }, lugar = { 1: [0], 2: [-20, 20], 3: [-30, 0, 30] };
   const noCampo = v => {
-    const [a, b] = LUGAR[v.z], onde = { left: a / 172 * 100 + '%', top: (b + lugar[v.q][v.k]) / 120 * 100 + '%' };
+    const [a, b] = LUGAR[v.z], onde = { left: a / 172 * 100 + '%', top: (b + (lugar[v.q] || lugar[3])[Math.min(v.k, 2)]) / 120 * 100 + '%' };
     return !v.x ? el('span', { class: 'vaga vaziinha', estilo: onde }, el('i', { class: 'rosto medio' }, '?'), el('small', {}, v.z))
       : el('span', { class: 'vaga' + (v.improvisado ? ' fora' : ''), estilo: onde, title: v.x.nome + ', ' + nomeDaPosicao(v.i) }, rosto(v.x, 'medio'), el('b', {}, sobrenome(v.x.nome)), el('small', {}, v.z + ' ', el('u', {}, numero(v.x.nota, 2))));
   };
   return [capa,
     el('div', { class: 'pilha' }, el('div', { class: 'gramado' }, riscasDoCampo(), t.vagas.map(noCampo)),
-      aviso(['O time da temporada, pela nota média, no ' + t.formacao + '. ', vazias === 1 ? 'Falta 1 lugar: o jogo não lista quem já saiu do clube.' : vazias ? 'Faltam ' + vazias + ' lugares: o jogo não lista quem já saiu do clube.' : '']),
-      vazias ? el('div', { class: 'chips' }, chip('Chamar quem já saiu', chamarQuemSaiu, { class: 'chip menor' })) : null, lembranca(p)),
+      aviso(!t.formacao ? 'O time da temporada, como o jogo guardou.' : ['O time da temporada, pela nota média, no ' + t.formacao + '. ', vazias === 1 ? 'Falta 1 lugar: o jogo não lista quem já saiu do clube.' : vazias ? 'Faltam ' + vazias + ' lugares: o jogo não lista quem já saiu do clube.' : '']),
+      vazias && t.formacao ? el('div', { class: 'chips' }, chip('Chamar quem já saiu', chamarQuemSaiu, { class: 'chip menor' })) : null, lembranca(p)),
     el('div', { class: 'pilha' }, el('section', { class: 'destaques' }, el('h2', {}, 'Destaques'), destaquesDa(p).map(d => figurinha(...d))),
       el('section', { class: 'grade doano' }, el('h2', {}, 'Quem jogou'), el('table', {}, el('thead', {}, el('tr', {}, el('th', {}, 'Jogador'), [['Jogos', 'Jogos'], ['Gols', 'Gols'], ['Assist.', 'Assistências'], ['Nota', 'Nota média']].map(([n, d]) => el('th', { class: 'n', title: d }, n)))),
         el('tbody', {}, [...p.j].sort((a, b) => b.jogos - a.jogos || porNome(a, b)).map(x => el('tr', {}, el('td', {}, nomeNoAlbum(x)), [x.jogos, x.gols, x.assist].map(v => el('td', { class: 'n' }, numero(v))), el('td', { class: 'n' }, x.nota ? numero(x.nota, 2) : '-'))))),
-        doHistorico === 0 ? null : aviso(doHistorico === p.j.length ? 'Do histórico do jogo: contam só os jogos da liga.' : doHistorico === 1 ? 'De 1 jogador vem do histórico do jogo, que conta só a liga.' : 'De ' + doHistorico + ' jogadores vem do histórico do jogo, que conta só a liga.')))];
+        quaseTudo ? aviso(['De ' + quaseTudo + ' jogadores conta todas as competições, menos nas assistências e nos jogos sem sofrer gol, que são só da liga. ', doHistorico ? 'Dos outros, só a liga.' : '']) : doHistorico === 0 ? null : aviso(doHistorico === p.j.length ? 'Do histórico do jogo: contam só os jogos da liga.' : doHistorico === 1 ? 'De 1 jogador vem do histórico do jogo, que conta só a liga.' : 'De ' + doHistorico + ' jogadores vem do histórico do jogo, que conta só a liga.')))];
 }
 
 // ---------- a carreira inteira ----------
@@ -129,14 +135,14 @@ function carreiraNoAlbum(r) {
   return [
     el('div', { class: 'nums toda' }, num('Temporadas', ps.length), num('Títulos', total), num('Jogadores no álbum', todos.length), melhor && melhor.titulos.length ? num('Melhor temporada do clube', melhor.ano) : null),
     el('div', { class: 'pilha' }, secao('Temporadas', ps.map(p => el('button', { class: 'temporada', 'data-f': 'ano' + chaveDaPagina(p), clique: () => { album.aba = chaveDaPagina(p); mostrar(); } }, el('b', {}, p.ano), el('span', {}, p.clube, el('small', {}, colocacao(p) + (p.aberta ? ', em andamento' : ''))), p.titulos.length ? el('span', { class: 'taca' }, icone('album'), s(p.titulos.length, 'título', 'títulos')) : null))),
-      secao('Quem já saiu do clube', aviso('O jogo não lista quem foi vendido. Chame pelo nome e ele entra nas temporadas em que jogou com você.'), el('div', { class: 'chips' }, r.chamados.map(x => chip([el('span', {}, x.nome), ', ', x.temporadas ? s(x.temporadas, 'temporada', 'temporadas') : 'não jogou com você', ' ×'], () => mudarChamado(x.uid, false), { class: 'chip menor', title: 'Tirar do álbum' })), chip('Chamar quem já saiu', chamarQuemSaiu, { class: 'chip menor' })))),
+      secao('Quem já saiu do clube', aviso('Os 18 principais de cada temporada já estão aqui, mesmo quem foi vendido ou parou. Se faltou alguém, chame pelo nome.'), el('div', { class: 'chips' }, r.chamados.map(x => chip([el('span', {}, x.nome), ', ', x.temporadas ? s(x.temporadas, 'temporada', 'temporadas') : 'não jogou com você', ' ×'], () => mudarChamado(x.uid, false), { class: 'chip menor', title: 'Tirar do álbum' })), chip('Chamar quem já saiu', chamarQuemSaiu, { class: 'chip menor' })))),
     el('div', { class: 'pilha' }, total ? secao('Sala de troféus', [...tacas].sort((a, b) => b[1].length - a[1].length).map(([nome, anos]) => el('div', { class: 'trofeu' }, icone('album', 'icg'), el('span', {}, nome, el('small', {}, [...anos].reverse().join(', '))), el('b', {}, anos.length + '×')))) : null,
-      recordes.length ? el('section', { class: 'destaques' }, el('h2', {}, 'Recordes'), recordes.map(([t, [x, d]]) => figurinha(t, x, d)), aviso('Das temporadas que o app não acompanhou, contam só os jogos da liga.')) : null)];
+      recordes.length ? el('section', { class: 'destaques' }, el('h2', {}, 'Recordes'), recordes.map(([t, [x, d]]) => figurinha(t, x, d)), aviso('Das temporadas que o app não acompanhou, contam só a liga as assistências e os números de quem não foi um dos 18 principais.')) : null)];
 }
 
 telas.album = () => {
   const r = lerAlbum(), topo = [quem('Álbum da carreira', 'As suas temporadas, com o melhor time, os destaques e o que você quiser lembrar. Nada muda no FM.')];
-  if (!r) return { topo, classe: 'vazio', corpo: album.erro ? vazio('Não deu para abrir o álbum', album.erro, el('p', {}, chip('Tentar de novo', relerAlbum))) : vazio('Abrindo o álbum', 'O jogo está contando o passado de cada jogador. Leva até 20 segundos.') };
+  if (!r) return { topo, classe: 'vazio', corpo: album.erro ? vazio('Não deu para abrir o álbum', album.erro, el('p', {}, chip('Tentar de novo', relerAlbum))) : vazio('Abrindo o álbum', 'O jogo está contando o passado de cada jogador. Na primeira vez, leva até 1 minuto.') };
   if (!r.paginas.length) return { topo, classe: 'vazio', corpo: vazio('O álbum ainda está em branco', 'A primeira página aparece depois do primeiro jogo da temporada. Passe os dias no FM e clique em Atualizar números.') };
   const p = r.paginas.find(x => chaveDaPagina(x) === album.aba), repete = ano => r.paginas.filter(x => x.ano === ano).length > 1;
   if (!p) album.aba = '';

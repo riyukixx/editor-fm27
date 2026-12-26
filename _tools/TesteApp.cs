@@ -301,7 +301,7 @@ namespace EditorInGame
             public Mapas Reais;
             public Mapas Mapas { get { return Motivo == null ? Reais : null; } }
             public string Preparar(string build) { return build == "teste" ? Motivo : "versao errada"; }
-            public Dictionary<string, int> Valores(uint uid) { Uids.Add(uid); return Motivo != null ? null : Memorizado(uid); }
+            public Dictionary<string, int> Valores(uint uid) { Uids.Add(uid); return Motivo != null || uid == 1851 ? null : Memorizado(uid); }
             public Dictionary<string, int> Contrato(uint uid) { return new Dictionary<string, int> { { "Salario", 12000 }, { "FimAno", 2030 }, { "FimDia", 181 } }; }
             public Dictionary<string, int> Mercado(uint uid) { return new Dictionary<string, int> { { "Valor", uid % 11 == 0 ? MapaMercado.ForaDoMercado : (int)(uid % 90) * 700000 }, { "Situacao", uid % 6 == 0 ? 1 : uid % 7 == 0 ? 2 : 0 }, { "Preco", -1 } }; }
             public bool SemGarotos, SemMapaDaFornada;
@@ -377,11 +377,24 @@ namespace EditorInGame
                 s.Write(raiz + "\t4\n");
                 for (int i = 0; i < 4; i++)
                 {
-                    s.Write(raiz + "#" + i + "\tx\n" + raiz + "#" + i + "/ManagerHistoryTeam/Club/Name\tClube A\n");
+                    s.Write(raiz + "#" + i + "\tx\n" + raiz + "#" + i + "/ManagerHistoryTeam\ttime:0\n" + raiz + "#" + i + "/ManagerHistoryTeam/Club/Name\tClube A\n");
                     for (int k = 0; k < c.Length; k++) if (e[i, k].Length > 0) s.Write(raiz + "#" + i + "/ManagerHistory" + c[k] + "\t" + e[i, k] + "\n");
                 }
                 return true;
             }
+            // Os principais de 2025/26: um que ja parou e nao tem carreira, um do elenco e um vendido. Num ano fora da lista, o jogo da os de sempre.
+            if (raiz == "clube:70/MainTeam") { s.Write(raiz + "\ttime:0\n"); return true; }
+            if (raiz.StartsWith("clube:70@") && raiz.EndsWith("SeasonList")) { s.Write(raiz + "\t2\n" + raiz + "#0/PropertyValue\t-1\n" + raiz + "#0\tx\n" + raiz + "#1\tx\n" + raiz + "#1/PropertyValue\t2025\n"); return true; }
+            if (raiz.StartsWith("clube:70@") && raiz.EndsWith("Team")) { s.Write(raiz + "\t3\n" + raiz + "#0\tx\n" + raiz + "#0/Position\t1\n" + raiz + "#1\tx\n" + raiz + "#1/Position\t2097168\n" + raiz + "#2\tx\n" + raiz + "#2/Position\t1048592\n"); return true; }
+            if (raiz.StartsWith("clube:70@") && raiz.EndsWith("Squad"))
+            {
+                string[,] e = { { "951", "1851", "Parou Já", "38", "0", "7.2781", "1" }, { "100", "1000", "Zé Açaí", "44", "31", "7.5199", "16" }, { "950", "1850", "Vendido", "40", "9", "6.9", "16" } };
+                string[] c = { "", "/UniqueId", "/Name", "/BestXIAppearances", "/BestXIGoals", "/BestXIRating", "/BestXIPosition/Position" };
+                s.Write(raiz + "\t3\n");
+                for (int i = 0; i < 3; i++) for (int k = 0; k < c.Length; k++) s.Write(raiz + "#" + i + c[k] + "\t" + (k == 0 ? "pessoa:" : "") + e[i, k] + "\n");
+                return true;
+            }
+            if (raiz == "pessoa:951/CareerStatsPerSeason") { s.Write(raiz + "\t0\n"); return true; }
             if (raiz == "clube:70/HistoryHonours/HistoryHonoursList")
             {
                 string[,] e = { { "Copa do Mundo de Clubes", "55", "2025" }, { "Liga 2", "56", "2025, 1950" }, { "Supercopa", "57", "2026" }, { "Copa", "58", "1999" }, { "Vazia", "59", "" } };
@@ -918,8 +931,21 @@ namespace EditorInGame
             Ok(dele(D(l[2]), 1008) == null && dele(D(l[1]), 1080) != null && dele(D(l[1]), 1095) != null && dele(D(l[1]), 1001) == null, "quem nao jogou fica de fora; base e idolos entram");
             Ok(dele(D(l[0]), 1002) == null && !(bool)dele(D(l[0]), 1000)["liga"], "emprestado nao entra na de agora; ela conta todos os jogos");
             Ok(dele(D(l[1]), 1192) == null, "ex-jogador so depois de chamado");
+            z = dele(D(l[1]), 1000);
+            Ok((int)z["jogos"] == 44 && (int)z["gols"] == 31 && Convert.ToDouble(z["nota"]) == 7.51 && (int)z["assist"] == 2 && (bool)z["tudo"] && !(bool)dele(D(l[2]), 1000)["tudo"], "os principais contam todas as competicoes, com as assistencias da liga");
+            z = dele(D(l[1]), 1851);
+            Ok((int)z["jogos"] == 38 && (int)z["grupo"] == 0 && (int)z["joga"] == 1 && (string)z["nome"] == "Parou Já" && (int)dele(D(l[1]), 1850)["jogos"] == 40 && dele(D(l[2]), 1850) != null, "quem parou ou foi vendido entra sozinho, e o vendido tambem nas outras temporadas");
+            string onze = "";
+            foreach (object o in A(D(l[1])["onze"])) onze += D(o)["uid"] + ":" + D(o)["pos"] + ":" + D(o)["lado"] + " ";
+            Ok(onze.Trim() == "1851:0:0 1000:1:1 1850:1:-1" && A(D(l[2])["onze"]).Count == 0 && A(D(l[0])["onze"]).Count == 0, "o time que o jogo guardou, so da temporada que ele tem");
+            foreach (int[] x in new[] { new[] { 1, 0 }, new[] { 4, 2 }, new[] { 8, 3 }, new[] { 16, 1 }, new[] { 32, 4 }, new[] { 64, 5 }, new[] { 128, 6 }, new[] { 1049600, 7 }, new[] { 256, 8 }, new[] { 512, 9 }, new[] { 8192, 10 }, new[] { 2048, 11 }, new[] { 4096, 12 }, new[] { 16384, 13 }, new[] { 0, -1 } })
+                if (Album.Posicao(x[0]) != x[1]) Ok(false, "posicao " + x[0] + " deu " + Album.Posicao(x[0]));
+            var volta = new Album.Arquivo();
+            volta.paginas.Add(new Album.Pagina { ano = "2035/36", time = 9, onze = new List<Album.Vaga> { new Album.Vaga() }, j = new List<Album.Jogador> { new Album.Jogador { uid = 5, jogos = 60, liga = true, tudo = true } } });
+            Album.Juntar(volta, Hoje("2035/36", "2036-01-10", 20, 15));
+            Ok(volta.paginas[0].onze.Count == 0 && Paginas(volta) == "2035/36:20:15", "voltou para antes do fim da temporada: o time guardado sai");
             pedidos.Clear();
-            Ok(A(D(A(Json(s, "api/album")["paginas"])[1])["j"]).Count == A(D(l[1])["j"]).Count && !pedidos.Exists(delegate(string x) { return x.Contains("CareerStatsPerSeason"); }), "quem ja foi lido nesta temporada nao e perguntado de novo");
+            Ok(A(D(A(Json(s, "api/album")["paginas"])[1])["j"]).Count == A(D(l[1])["j"]).Count && !pedidos.Exists(delegate(string x) { return x.Contains("CareerStatsPerSeason") || x.Contains("@2025@"); }), "quem ja foi lido nesta temporada nao e perguntado de novo");
             Enviar(s, "api/album", new Dictionary<string, object> { { "uid", 1192 }, { "sim", true } }, s.Chave);
             r = Json(s, "api/album");
             Ok((string)D(A(r["chamados"])[0])["nome"] == "Jogador 192" && (int)D(A(r["chamados"])[0])["temporadas"] > 0 && dele(D(A(r["paginas"])[1]), 1192) != null, "chama pelo nome quem ja saiu");

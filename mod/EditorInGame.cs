@@ -12,7 +12,7 @@ namespace EditorInGame
     [BepInPlugin("local.editoringame", "Editor in-game", Plugin.Versao)]
     public class Plugin : BasePlugin
     {
-        internal const string Versao = "0.27.0";
+        internal const string Versao = "0.28.0";
         internal static ManualLogSource Registro;
 
         public override void Load()
